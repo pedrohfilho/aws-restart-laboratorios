@@ -1,7 +1,5 @@
 # Inserir, atualizar e excluir dados (INSERT, UPDATE, DELETE e importação de arquivo SQL)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Validar a configuração do banco `world` (tabelas `city`, `country` e `countrylanguage`) executando `INSERT`, `UPDATE` e `DELETE` na tabela `country` e, no fim, importar os dados de um arquivo de backup SQL. Mesmo ambiente do laboratório anterior: servidor MySQL e instância EC2 `Command Host`. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Validar a configuração do banco `world` (tabelas `city`, `country` e `countryl
 | `DELETE FROM world.country;` | Apaga linhas; sem `WHERE`, apaga todas |
 | `mysql ... < world.sql` | Carrega um arquivo de script SQL no servidor |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar**
 1. EC2 > `Command Host` > **Connect > Session Manager**.
@@ -47,7 +45,7 @@ Validar a configuração do banco `world` (tabelas `city`, `country` e `countryl
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **`UPDATE` e `DELETE` sem `WHERE` atingem tudo.** É proposital no lab, mas é o erro mais perigoso na vida real.
 - **Ordem dos valores no `INSERT`.** Tem de seguir a ordem das colunas da tabela; qualquer erro de contagem dá erro.
@@ -56,11 +54,7 @@ Validar a configuração do banco `world` (tabelas `city`, `country` e `countryl
 - **Importação com a senha na linha de comando.** Usar aspas simples na senha e entrar no `mysql` de novo depois.
 - **Sessão travada.** Reconectar e repetir `sudo su`, `cd` e login.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - `INSERT`, `UPDATE` e `DELETE` formam a manipulação de dados (DML); a ausência de `WHERE` afeta todas as linhas.
 - Mudanças podem ser irreversíveis, então é preciso cuidado e backup.

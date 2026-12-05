@@ -1,7 +1,5 @@
 # Introdução ao AWS IAM: política de senha, usuários, grupos e permissões
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Explorar o AWS Identity and Access Management (IAM): definir uma política de senha para a conta, conhecer usuários e grupos já criados, colocar cada usuário no grupo certo e testar, entrando como cada um, o efeito das permissões. O ambiente traz três usuários (`user-1`, `user-2`, `user-3`), três grupos (`S3-Support`, `EC2-Support`, `EC2-Admin`) e uma instância EC2. Duração prevista: cerca de 60 minutos.
@@ -20,7 +18,7 @@ Explorar o AWS Identity and Access Management (IAM): definir uma política de se
 
 Estrutura de uma política: `Effect` (permitir ou negar), `Action` (chamadas de API) e `Resource` (a quais recursos se aplica).
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: política de senha**
 1. No IAM, abrir **Account settings** e **Change password policy**.
@@ -51,7 +49,7 @@ Em cada grupo: aba **Users > Add users**, marcar o usuário, **Add users**. No f
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Esquecer de anotar a região** no início. Sem ela, a instância pode não aparecer ao entrar como `user-2` ou `user-3`.
 - **Entrar na janela anônima já logado em outra conta.** Por isso a janela anônima, e sair de cada usuário antes de entrar no próximo.
@@ -59,11 +57,7 @@ Em cada grupo: aba **Users > Add users**, marcar o usuário, **Add users**. No f
 - **Erros de "não autorizado" na conta do laboratório.** São esperados na Tarefa 3 e não atrapalham.
 - **Digitar usuário ou senha errados.** Os valores vêm no texto do laboratório; não publicar aqui.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Permissões ficam melhor em grupos do que em usuários individuais.
 - Um usuário novo do IAM começa sem nenhuma permissão (negação implícita).

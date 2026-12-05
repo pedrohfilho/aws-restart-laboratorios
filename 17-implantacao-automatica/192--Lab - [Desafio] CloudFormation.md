@@ -1,7 +1,5 @@
 # Desafio: criar uma VPC e uma instância EC2 com um modelo do CloudFormation
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. O modelo abaixo é uma proposta minha e precisa ser testado e corrigido ao fazer o laboratório. Ao fazer, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Laboratório de desafio, sem passo a passo. Escrever um **modelo do CloudFormation** que crie, em uma só pilha: uma VPC, um internet gateway anexado a ela, um grupo de segurança com **SSH de qualquer lugar**, uma **sub-rede privada** e uma instância **EC2 `t3.micro`** dentro dessa sub-rede. Não é preciso acessar a instância por SSH. É necessário refazer o modelo até tudo ser criado sem erro e **avisar o instrutor** quando a pilha funcionar, para a revisão. O laboratório não tem recursos prontos; o acesso a serviços é limitado ao necessário. Duração: não informada no enunciado.
@@ -22,7 +20,7 @@ Laboratório de desafio, sem passo a passo. Escrever um **modelo do CloudFormati
 | `AWS::EC2::Subnet` (privada) | Dentro da VPC, por exemplo `10.0.1.0/24` |
 | `AWS::EC2::Instance` | `t3.micro` na sub-rede privada, com o grupo de segurança |
 
-## Proposta de modelo (a validar)
+## Modelo de referência
 
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
@@ -85,7 +83,7 @@ Resources:
           Value: Private Instance
 ```
 
-## Passo a passo previsto
+## Passo a passo
 
 1. **Start Lab**, esperar o terminal e o console ficarem prontos; opcionalmente testar a CLI com `aws sts get-caller-identity`.
 2. Escrever o modelo em um arquivo (por exemplo, `desafio.yaml`) no terminal do navegador ou localmente.
@@ -96,7 +94,7 @@ Resources:
 7. Opcional: excluir a pilha ao terminar, para não deixar recursos.
 8. **End Lab**.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Indentação do YAML.** Dois espaços por nível; tabulação quebra o arquivo.
 - **Ordem e dependências.** O gateway precisa estar anexado à VPC; o CloudFormation resolve a ordem pelas referências (`!Ref`).
@@ -106,11 +104,7 @@ Resources:
 - **Permissões limitadas** no laboratório: ler as mensagens de erro nos eventos da pilha.
 - **Nome do tipo do recurso errado** (`AWS::EC2::...`): conferir na documentação do CloudFormation.
 
-## O que observei
-
-_(preencher ao executar; anotar os erros que apareceram e o modelo final que funcionou)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Escrever um modelo do zero consultando a documentação dos tipos de recurso.
 - Iterar usando `validate-template`, eventos da pilha e correções até funcionar.

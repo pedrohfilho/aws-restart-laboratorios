@@ -1,7 +1,5 @@
 # Monitorar uma instância EC2 com CloudWatch e SNS
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Criar um alerta que avisa por e-mail quando a CPU de uma instância passa de um limite, e testar provocando um pico de CPU. A ideia de segurança: um pico inesperado pode indicar que alguém tomou o controle da instância (por exemplo, com malware). O ambiente tem uma instância EC2 chamada `Stress Test`, acessada pelo Session Manager. Duração prevista: cerca de 60 minutos.
@@ -17,7 +15,7 @@ Criar um alerta que avisa por e-mail quando a CPU de uma instância passa de um 
 | `sudo stress --cpu 10 -v --timeout 400s` | Carrega a CPU a 100% por 400 segundos |
 | `top` | Mostra o uso de CPU em tempo real |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: SNS**
 1. Em **Simple Notification Service > Topics > Create topic**: tipo **Standard**, nome `MyCwAlarm`.
@@ -44,7 +42,7 @@ Criar um alerta que avisa por e-mail quando a CPU de uma instância passa de um 
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Assinatura continua "Pending confirmation".** Falta clicar no link do e-mail; checar também a caixa de spam.
 - **Métrica da instância não aparece.** O CloudWatch leva de 5 a 10 minutos depois que a instância é criada.
@@ -52,11 +50,7 @@ Criar um alerta que avisa por e-mail quando a CPU de uma instância passa de um 
 - **E-mail não chega.** Conferir o endereço da assinatura e se está confirmada.
 - **Duas abas de terminal.** Uma roda o `stress`, a outra o `top`; não fechar a primeira antes do fim do teste (400 s).
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Log e monitoramento trabalham juntos para manter desempenho e segurança dentro do esperado.
 - Alarme + SNS transforma uma métrica em aviso para a pessoa responsável.

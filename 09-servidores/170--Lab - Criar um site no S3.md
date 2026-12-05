@@ -1,7 +1,5 @@
 # Criar um site estático no Amazon S3 com a AWS CLI
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar cada passo e preencher a seção "O que observei".
-
 ## Objetivo e ambiente
 
 Usar a AWS CLI, a partir de uma instância EC2 com Amazon Linux, para criar um bucket no Amazon S3, criar um usuário do IAM com acesso total ao S3 e publicar o site de uma cafeteria (Café & Bakery). No fim, criar um script que atualiza o site sempre que um arquivo local mudar. Duração prevista: cerca de 45 minutos.
@@ -20,7 +18,7 @@ Usar a AWS CLI, a partir de uma instância EC2 com Amazon Linux, para criar um b
 | `aws s3 sync` | Envia só o que mudou (desafio opcional) |
 | `vi`, `chmod +x` | Cria e torna executável o script `update-website.sh` |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. **Entrar no terminal da instância.** Iniciar o laboratório, abrir **Details > Show**, copiar o `InstanceSessionUrl` e colar em uma nova aba. Rodar `sudo su -l ec2-user` e `pwd` para trocar para o usuário `ec2-user`.
 2. **Configurar a CLI.** `aws configure` e informar a chave de acesso e a chave secreta que aparecem no painel do laboratório, região `us-west-2` e formato `json`.
@@ -35,7 +33,7 @@ Usar a AWS CLI, a partir de uma instância EC2 com Amazon Linux, para criar um b
 11. **Desafio opcional.** Trocar `cp` por `sync` no script e comparar: o `sync` envia só o arquivo que mudou, o `cp` reenvia tudo.
 12. **Encerrar.** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Nome do bucket já usado.** O nome é global; se der erro, acrescentar números ao final.
 - **Bucket invisível para o `awsS3user`.** É esperado até a política ser anexada. Atualizar a página depois.
@@ -43,11 +41,7 @@ Usar a AWS CLI, a partir de uma instância EC2 com Amazon Linux, para criar um b
 - **Colar o script no `vi`.** Apertar `i` antes de colar e conferir que `#!/bin/bash` ficou numa linha e o `aws s3 cp` na outra.
 - **Placeholders.** Trocar `<nome>` por valores reais, sem os sinais `<` e `>`.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - A AWS CLI permite criar e publicar tudo sem abrir o console, e dá para repetir o processo com um script.
 - Um bucket do S3 consegue hospedar um site estático, desde que o acesso público e a página inicial estejam configurados.

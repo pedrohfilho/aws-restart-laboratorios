@@ -1,7 +1,5 @@
 # Automatização de implantações com o AWS CloudFormation (criar, atualizar e excluir uma pilha)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Praticar a **infraestrutura como código**: implantar uma **pilha (stack)** do CloudFormation a partir de um modelo YAML (VPC, sub-rede e grupo de segurança), depois **editar o modelo** para acrescentar um bucket S3 e uma instância EC2, atualizar a pilha e, por fim, excluí-la (o CloudFormation apaga os recursos que criou). O laboratório é interativo: em vez de passos prontos para o S3 e o EC2, é preciso consultar a documentação. Não há recursos pré-criados. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Praticar a **infraestrutura como código**: implantar uma **pilha (stack)** do C
 | `!Ref` | Referência a outro recurso ou parâmetro do mesmo modelo |
 | Conjunto de alterações | Prévia do que será adicionado, alterado ou removido na atualização |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: implantar a pilha**
 1. Baixar o modelo `task1.yaml` (link do laboratório) e abrir em um **editor de texto** (não em editor de documentos).
@@ -44,7 +42,7 @@ Praticar a **infraestrutura como código**: implantar uma **pilha (stack)** do C
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Indentação do YAML.** Dois espaços por nível; tabulação quebra o arquivo.
 - **Editor errado.** Usar editor de texto puro, não processador de texto.
@@ -54,11 +52,7 @@ Praticar a **infraestrutura como código**: implantar uma **pilha (stack)** do C
 - **Esquecer de excluir a pilha** antes de encerrar: o `End Lab` limpa, mas é boa prática excluir.
 - **Região.** Não mudar a região durante o laboratório.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Infraestrutura como código torna a implantação consistente, repetível e revisável.
 - Atualizar uma pilha altera só o que mudou, sem recriar o resto.

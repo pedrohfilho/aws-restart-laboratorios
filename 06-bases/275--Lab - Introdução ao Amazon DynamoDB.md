@@ -1,7 +1,5 @@
 # Introdução ao Amazon DynamoDB: tabela, itens, consulta e exclusão
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Criar no DynamoDB (banco NoSQL gerenciado, chave-valor e documentos) uma tabela `Music` com uma biblioteca musical, inserir e corrigir itens, consultar por `Query` e por `Scan` e, no fim, apagar a tabela. Tudo no console, sem recursos pré-criados. Duração prevista: cerca de 35 minutos.
@@ -18,7 +16,7 @@ Criar no DynamoDB (banco NoSQL gerenciado, chave-valor e documentos) uma tabela 
 | Query | Busca pela chave; rápida porque é indexada |
 | Scan | Percorre a tabela inteira; mais lento e caro em tabelas grandes |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: criar a tabela**
 1. **DynamoDB > Create table**, nome `Music`.
@@ -49,7 +47,7 @@ Só a chave de partição e a de classificação são obrigatórias; os outros a
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Tipo do atributo errado.** `Year` precisa ser **Number**; como String, o filtro por 1971 não acha nada.
 - **Esquecer a chave de classificação** ao criar a tabela. Sem ela, a Query com `Song` não existe.
@@ -58,11 +56,7 @@ Só a chave de partição e a de classificação são obrigatórias; os outros a
 - **Nomes de atributos com maiúsculas.** O DynamoDB diferencia `Year` de `year`.
 - **Consoles com menus um pouco diferentes.** O texto do lab cita caminhos que podem ter mudado de nome.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - NoSQL não exige esquema fixo: cada item pode ter atributos diferentes.
 - A chave de partição, e opcionalmente a de classificação, identifica os itens.

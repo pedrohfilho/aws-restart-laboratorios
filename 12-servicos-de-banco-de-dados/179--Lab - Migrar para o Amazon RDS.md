@@ -1,7 +1,5 @@
 # Migrar o banco do site Café para o Amazon RDS (MariaDB)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Mover o banco de dados do site Café, que roda dentro da própria instância EC2 (pilha LAMP), para uma instância **Amazon RDS MariaDB** gerenciada, e reconfigurar a aplicação para usá-la. Tudo é montado pela AWS CLI: grupo de segurança, duas sub-redes privadas, grupo de sub-redes e a instância RDS. A migração usa `mysqldump` e `mysql`. No fim, monitora-se o RDS pelo CloudWatch. O ambiente traz a `Cafe VPC` (`10.200.0.0/20`), a `CafeInstance`, a `CLI Host` e a aplicação, que guarda os dados de conexão no Parameter Store. Duração prevista: cerca de 60 minutos.
@@ -25,7 +23,7 @@ Mover o banco de dados do site Café, que roda dentro da própria instância EC2
 | Parameter Store `/cafe/dbUrl` | Aponta a aplicação para o novo banco |
 | CloudWatch (aba Monitoring do RDS) | `CPUUtilization`, `DatabaseConnections`, `FreeStorageSpace` etc. |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: gerar dados**
 1. No Vocareum, **Details > Show** e copiar `CafeInstanceURL` e os demais valores (VPC, grupo de segurança, zona) para um editor.
@@ -58,7 +56,7 @@ Mover o banco de dados do site Café, que roda dentro da própria instância EC2
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Placeholders** (`<CafeInstance VPC ID>`, `<CafeDatabaseSG Group ID>`, `<RDS Instance Database Endpoint Address>`...): trocar todos, sem `< >`.
 - **CIDR sobreposto.** As sub-redes novas precisam estar dentro da VPC e sem sobrepor as existentes.
@@ -69,11 +67,7 @@ Mover o banco de dados do site Café, que roda dentro da própria instância EC2
 - **Contagem de pedidos diferente.** Conferir se o parâmetro `/cafe/dbUrl` foi salvo e se a restauração rodou sem erro.
 - **Não publicar** senhas, chaves ou endpoints reais.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Como tirar o banco do servidor da aplicação e usar um banco gerenciado (backups, patches, monitoramento).
 - Banco em sub-rede privada, acessível só pelo grupo de segurança da aplicação (defesa em camadas).

@@ -1,7 +1,5 @@
 # Introdução ao Amazon Aurora: criar o banco, conectar e consultar
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Criar um cluster Amazon Aurora (compatível com MySQL) pelo Amazon RDS, conectar a ele a partir da instância `Command Host`, criar uma tabela, inserir registros e consultar. O ambiente já traz a `LabVPC`, o grupo de sub-redes `dbsubnetgroup`, o grupo de segurança `DBSecurityGroup` e a instância EC2. Pré-requisitos: noções de Linux e de SQL. Duração prevista: cerca de 40 minutos.
@@ -18,7 +16,7 @@ Criar um cluster Amazon Aurora (compatível com MySQL) pelo Amazon RDS, conectar
 | `sudo yum install mariadb -y` | Instala o cliente `mysql` na instância |
 | `mysql -u admin -h <endpoint>` | Conecta ao Aurora |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: criar o Aurora**
 1. **RDS > Databases > Create database > Standard create**, engine **Aurora (MySQL Compatible)**, versão padrão da série 8.0, modelo **Dev/Test**.
@@ -44,7 +42,7 @@ Criar um cluster Amazon Aurora (compatível com MySQL) pelo Amazon RDS, conectar
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Conectar antes de o banco ficar `Available`.** Esperar o status.
 - **Esquecer de trocar o grupo de segurança.** Sem o `DBSecurityGroup`, a instância não alcança o banco.
@@ -54,11 +52,7 @@ Criar um cluster Amazon Aurora (compatível com MySQL) pelo Amazon RDS, conectar
 - **Aviso de 7 warnings ao criar a tabela.** Esperado (tipos com largura de exibição).
 - **Colar no Session Manager.** `Ctrl+Shift+V` no Windows.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - O Aurora é um banco relacional gerenciado e compatível com MySQL, com failover automático.
 - O endpoint do cluster serve para gravação e o de leitura distribui consultas entre réplicas.

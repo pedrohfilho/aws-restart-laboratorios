@@ -1,7 +1,5 @@
 # Desafio: criar e acessar um servidor RDS (tabelas, inserts e JOIN)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Laboratório de desafio, com poucas instruções passo a passo: criar sozinho uma instância RDS, conectar a ela por SSH a partir da instância `LinuxServer`, criar duas tabelas, inserir dados e fazer um `INNER JOIN`. **A entrega é feita com capturas de tela** de cada etapa. Duração prevista: cerca de 45 minutos.
@@ -19,7 +17,7 @@ Laboratório de desafio, com poucas instruções passo a passo: criar sozinho um
 | Monitoramento | Desativar o Enhanced Monitoring (MySQL) |
 | Compra | Somente On-Demand |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. **Criar o banco.** No RDS, **Create database**, engine MySQL (mais simples), modelo Dev/Test ou Free tier, sem Multi-AZ, `db.t3.micro` ou `db.t3.small`, gp2, `Lab VPC`. Anotar usuário, senha e nome do banco. No grupo de segurança, liberar a porta **3306** com origem no grupo de segurança do `LinuxServer`. Desabilitar o Enhanced Monitoring.
 2. **Chave de acesso.** No Vocareum, **Details > Show** e baixar o arquivo `.pem` (Linux/macOS) ou `.ppk` (Windows). Anotar o endereço do `LinuxServer`.
@@ -34,7 +32,7 @@ Laboratório de desafio, com poucas instruções passo a passo: criar sozinho um
 11. **JOIN:** `SELECT r.student_id, r.student_name, c.certification_date FROM RESTART r INNER JOIN CLOUD_PRACTITIONER c ON r.student_id = c.student_id;` 📸 captura.
 12. **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Sem conexão ao banco.** Quase sempre é a regra de entrada 3306 do grupo de segurança (origem errada) ou o banco em outra VPC.
 - **Banco criado com opção bloqueada** (Multi-AZ, classe grande, IOPS provisionado): o ambiente recusa. Seguir a tabela de restrições.
@@ -44,11 +42,7 @@ Laboratório de desafio, com poucas instruções passo a passo: criar sozinho um
 - **IDs do JOIN.** Os `Student ID` da segunda tabela devem existir na primeira, senão o JOIN volta vazio.
 - **Capturas.** Tirar todas na hora; são a prova de entrega.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Montar um RDS por conta própria, respeitando limites, sem roteiro passo a passo.
 - Ligar o servidor ao banco por grupos de segurança.

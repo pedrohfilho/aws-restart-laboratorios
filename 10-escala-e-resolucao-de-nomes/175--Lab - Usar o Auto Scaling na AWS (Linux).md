@@ -1,7 +1,5 @@
 # Usar o Auto Scaling na AWS (Linux): AMI pela CLI, load balancer e grupo de Auto Scaling
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Criar por **CLI** uma instância de servidor web e uma **AMI** a partir dela; depois, pelo console, montar um **Application Load Balancer**, um **modelo de execução** e um **grupo do Auto Scaling** que cria instâncias quando a carga de CPU sobe. É parecido com o laboratório 174, mas aqui a instância inicial e a AMI saem da linha de comando, e a aplicação tem um botão **Start Stress**. O ambiente já traz a instância `Command Host`, a `Lab VPC` e o grupo `HTTPAccess`. Duração prevista: cerca de 45 minutos.
@@ -20,7 +18,7 @@ Criar por **CLI** uma instância de servidor web e uma **AMI** a partir dela; de
 | Modelo `web-app-launch-template` | AMI + `t3.micro` + `HTTPAccess` |
 | Auto Scaling group `Web App Auto Scaling Group` | Mantém de 2 a 4 instâncias, meta de CPU de 50% |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: AMI pela CLI**
 1. **EC2 > Instances**, selecionar `Command Host`, **Connect > EC2 Instance Connect**.
@@ -47,7 +45,7 @@ Criar por **CLI** uma instância de servidor web e uma **AMI** a partir dela; de
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Placeholders no `run-instances`** (`KEYNAME`, `AMIID`, `HTTPACCESS`, `SUBNETID`): trocar todos antes de rodar.
 - **Guardar o `InstanceId`** para os comandos seguintes.
@@ -58,11 +56,7 @@ Criar por **CLI** uma instância de servidor web e uma **AMI** a partir dela; de
 - **Esperar a escala.** Pode levar vários minutos; atualizar a aba Activity.
 - **Instância `WebServer` original** continua rodando; ao final, o End Lab encerra tudo.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - É possível criar instâncias e AMIs só com a CLI (automação repetível).
 - Load balancer, modelo de execução e Auto Scaling trabalham juntos para disponibilidade e elasticidade.

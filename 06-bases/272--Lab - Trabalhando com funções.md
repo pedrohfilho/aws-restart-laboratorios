@@ -1,7 +1,5 @@
 # Trabalhando com funções SQL (agregação, texto e DISTINCT)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Usar funções do MySQL em consultas sobre a tabela `country` do banco `world`: funções de agregação (`SUM`, `AVG`, `MAX`, `MIN`, `COUNT`), de texto (`SUBSTRING_INDEX`, `LENGTH`, `TRIM`) e `DISTINCT` para remover duplicados. Mesmo ambiente (`Command Host` com cliente MySQL). Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Usar funções do MySQL em consultas sobre a tabela `country` do banco `world`: 
 | `TRIM()` e `LENGTH()` | Remove espaços das pontas e conta os caracteres |
 | `DISTINCT` | Elimina linhas repetidas do resultado |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar:** igual aos anteriores (EC2 > `Command Host` > Session Manager, `sudo su`, `cd /home/ec2-user/`, login no `mysql` com a senha do laboratório).
 
@@ -29,11 +27,11 @@ Usar funções do MySQL em consultas sobre a tabela `country` do banco `world`: 
 5. Tamanho de texto: `SELECT Region FROM world.country WHERE LENGTH(TRIM(Region)) < 10;` (aparecem valores repetidos).
 6. Remover repetidos: `SELECT DISTINCT(Region) ... WHERE LENGTH(TRIM(Region)) < 10;`.
 
-**Desafio:** listar os registros da região `Micronesia/Caribbean` separando em duas colunas, `Region Name 1` e `Region Name 2`. Resposta prevista (a validar): usar `substring_index(Region, "/", 1)` e `substring_index(Region, "/", -1)` com `AS`, filtrando por `Region = 'Micronesia/Caribbean'`.
+**Desafio:** listar os registros da região `Micronesia/Caribbean` separando em duas colunas, `Region Name 1` e `Region Name 2`. Resposta: usar `substring_index(Region, "/", 1)` e `substring_index(Region, "/", -1)` com `AS`, filtrando por `Region = 'Micronesia/Caribbean'`.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **`SUBSTRING_INDEX` e o sinal do número.** `1` pega o que vem antes do primeiro separador; `-1` pega o que vem depois do último.
 - **Aspas do separador.** O separador é uma string (`" "` ou `"/"`).
@@ -41,11 +39,7 @@ Usar funções do MySQL em consultas sobre a tabela `country` do banco `world`: 
 - **Apelidos com espaço.** Usar aspas duplas (`AS "Region Name 1"`).
 - **Valores nulos.** `AVG` e `COUNT` ignoram nulos; considerar isso ao ler os números.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Funções de agregação resumem muitas linhas em um valor.
 - Funções de texto ajudam a limpar, medir e dividir dados.

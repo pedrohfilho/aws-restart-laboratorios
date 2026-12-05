@@ -1,7 +1,5 @@
 # Configurar uma Amazon VPC (sub-redes, gateways, rotas, bastion e NAT)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Construir do zero uma rede na AWS: uma VPC com sub-rede pública e privada, internet gateway, NAT gateway e tabelas de rota; lançar um **bastion server** na sub-rede pública; e (desafio opcional) usá-lo para acessar uma instância na sub-rede privada e testar a saída para a internet pelo NAT. Não há recursos pré-criados além da VPC padrão da região. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Construir do zero uma rede na AWS: uma VPC com sub-rede pública e privada, inte
 | `Private Route Table` | Rota local + `0.0.0.0/0` → NAT gateway (renomeada a partir da tabela principal da VPC) |
 | NAT gateway `Lab NAT gateway` | Na sub-rede pública, com IP elástico |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: VPC**
 1. **VPC > Your VPCs > Create VPC**: **VPC only**, nome `Lab VPC`, CIDR manual `10.0.0.0/16`, sem IPv6, tenancy padrão.
@@ -55,7 +53,7 @@ Construir do zero uma rede na AWS: uma VPC com sub-rede pública e privada, inte
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Zona de disponibilidade.** As duas sub-redes na mesma zona e nunca "No preference".
 - **Esquecer a atribuição automática de IP público** na sub-rede pública.
@@ -66,11 +64,7 @@ Construir do zero uma rede na AWS: uma VPC com sub-rede pública e privada, inte
 - **NAT gateway tem custo por hora.** Encerrar o lab no fim.
 - **`ssh` sem usar a senha do lab.** O acesso à instância privada é por senha só neste laboratório.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Uma sub-rede é pública porque a tabela de rota dela aponta para um internet gateway, não pelo nome.
 - NAT gateway deixa recursos privados saírem para a internet sem receberem tráfego de entrada.

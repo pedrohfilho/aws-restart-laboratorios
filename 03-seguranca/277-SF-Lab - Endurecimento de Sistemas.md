@@ -1,7 +1,5 @@
 # Endurecimento de sistemas com o Patch Manager (AWS Systems Manager)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Manter servidores atualizados é difícil quando há centenas de máquinas. Neste laboratório uso o **Patch Manager**, recurso do AWS Systems Manager, para aplicar atualizações em instâncias Linux com a linha de base padrão, criar uma linha de base personalizada para Windows, aplicá-la por grupo de patches e verificar a conformidade. O ambiente já vem com seis instâncias EC2: três Linux e três Windows. Duração prevista: cerca de 60 minutos.
@@ -17,7 +15,7 @@ Manter servidores atualizados é difícil quando há centenas de máquinas. Nest
 | Run Command e documento SSM | Mecanismo usado por baixo para executar o patch |
 | Relatório de conformidade | Mostra quais instâncias estão atualizadas |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: Linux com a linha de base padrão**
 1. No Systems Manager, abrir **Fleet Manager** e conferir as seis instâncias. Opcional: abrir os detalhes de `Linux-1`.
@@ -43,7 +41,7 @@ Manter servidores atualizados é difícil quando há centenas de máquinas. Nest
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Erro Access Denied ao iniciar.** Fechar a caixa de erro e iniciar de novo.
 - **A linha de base criada não aparece.** Pode estar na segunda página da lista; usar a busca.
@@ -51,11 +49,7 @@ Manter servidores atualizados é difícil quando há centenas de máquinas. Nest
 - **Instâncias sem aparecer para patch.** A tag precisa ter exatamente a chave `Patch Group` e o valor correto (`LinuxProd` ou `WindowsProd`).
 - **Demora.** O patch com reinício leva alguns minutos; atualizar a página até as três instâncias concluírem.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Uma linha de base de patches define o que é aprovado e quando; existe uma padrão por sistema e dá para criar a própria.
 - Grupos de patches, feitos por tag, ligam instâncias a uma linha de base.

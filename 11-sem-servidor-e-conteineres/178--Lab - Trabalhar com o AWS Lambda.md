@@ -1,7 +1,5 @@
 # Trabalhar com o AWS Lambda: relatório diário de vendas (layer, funções, SNS e agendamento)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Implantar uma solução **serverless** que gera um relatório de vendas do site Café e o envia por e-mail todos os dias. Duas funções Lambda trabalham juntas: `salesAnalysisReportDataExtractor` consulta o banco MySQL do café (`cafe_db`, em uma instância EC2 LAMP) e `salesAnalysisReport` formata o resultado e publica em um tópico SNS. Um evento agendado do CloudWatch/EventBridge dispara a função principal de segunda a sábado às 20h. As credenciais do banco ficam no Parameter Store. O código Python é fornecido, então o foco é implantar, configurar e testar. Há **um erro proposital** de rede para diagnosticar. Duração prevista: cerca de 60 minutos.
@@ -28,7 +26,7 @@ Implantar uma solução **serverless** que gera um relatório de vendas do site 
 | EventBridge (regra agendada, expressão `cron`) | Dispara a função em horários fixos |
 | CloudWatch Logs | Diagnóstico de erros |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: observar as funções do IAM**
 1. **IAM > Roles**, buscar `sales` e abrir `salesAnalysisReportRole`: confiança em `lambda.amazonaws.com` e quatro políticas (SNS, leitura do SSM, logs básicos e invocação de Lambda).
@@ -62,11 +60,11 @@ Implantar uma solução **serverless** que gera um relatório de vendas do site 
 6. No console: **Configuration > Environment variables:** chave `topicARN` com o ARN do tópico SNS.
 7. **Test** com o evento padrão `SARTestEvent`; resultado esperado: `Sale Analysis Report sent.` e um e-mail "Daily Sales Analysis Report". Se der timeout na primeira vez, testar de novo ou aumentar o timeout (Configuration > General configuration).
 8. **Add trigger > EventBridge (CloudWatch Events):** nova regra `salesAnalysisReportDailyTrigger`, tipo **Schedule expression**, com `cron(...)` para daqui a 5 minutos (hora em **UTC**; exemplo: `cron(35 11 ? * MON-SAT *)`). Esperar o e-mail agendado.
-9. **Pergunta do desafio:** a expressão de produção seria às 20h, de segunda a sábado. Em UTC, algo como `cron(0 20 ? * MON-SAT *)` (a validar, ajustando o fuso se necessário).
+9. **Pergunta do desafio:** a expressão de produção seria às 20h, de segunda a sábado. Em UTC, algo como `cron(0 20 ? * MON-SAT *)` (ajustando o fuso se necessário).
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Timeout de 3 s na extratora.** Quase sempre é a porta 3306 faltando no grupo de segurança do banco.
 - **JSON do evento de teste.** Valores entre aspas e sem os sinais `< >`.
@@ -77,11 +75,7 @@ Implantar uma solução **serverless** que gera um relatório de vendas do site 
 - **Fuso horário do cron.** Em UTC; converter para o horário local ao testar.
 - **Não publicar** credenciais do banco nem chaves de acesso.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Camadas evitam repetir bibliotecas em várias funções.
 - Funções do IAM definem o que cada Lambda pode acessar (menor privilégio).

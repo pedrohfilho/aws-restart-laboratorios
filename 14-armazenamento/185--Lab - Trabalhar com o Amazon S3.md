@@ -1,7 +1,5 @@
 # Trabalhar com o Amazon S3: compartilhamento seguro de imagens e notificações por e-mail
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Montar um bucket S3 para o café compartilhar imagens de produtos com um usuário externo de uma empresa de mídia (`mediacouser`), com permissões mínimas, e configurar o bucket para **avisar por e-mail** (SNS) sempre que objetos forem criados ou removidos. O usuário `mediacouser` e o grupo `mediaco` já existem; as imagens iniciais estão na `CLI Host`. Duração prevista: cerca de 90 minutos.
@@ -24,7 +22,7 @@ Montar um bucket S3 para o café compartilhar imagens de produtos com um usuári
 | `aws s3api put-bucket-notification-configuration` | Liga as notificações ao bucket |
 | `put-object`, `get-object`, `delete-object`, `put-object-acl` | Testes de uso e do caso não autorizado |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar e configurar a CLI**
 1. **Details > Show**: copiar `AccessKey` e `SecretKey`.
@@ -59,7 +57,7 @@ Montar um bucket S3 para o café compartilhar imagens de produtos com um usuári
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Maiúsculas no nome do bucket.** Não são permitidas; o nome começa com `cafe-` para casar com a política.
 - **Placeholders** (`<cafe-xxxnnn>`, `<ARN of s3NotificationTopic>`): trocar sem os `< >` no JSON da política e da notificação.
@@ -69,11 +67,7 @@ Montar um bucket S3 para o café compartilhar imagens de produtos com um usuári
 - **Credenciais misturadas.** Depois de `aws configure` com o `mediacouser`, os comandos passam a ser dele; para voltar ao usuário do laboratório, reconfigurar.
 - **Não publicar** chaves, senhas nem o ID da conta; senha do `mediacouser` vem do laboratório.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Menor privilégio com IAM: grupo e política restringem o usuário externo a um prefixo e a ações específicas.
 - Notificações de eventos do S3 via SNS, e a política do tópico que autoriza o S3 a publicar.

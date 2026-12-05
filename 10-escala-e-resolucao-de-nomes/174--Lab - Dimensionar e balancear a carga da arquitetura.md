@@ -1,7 +1,5 @@
 # Dimensionar e balancear a carga da arquitetura (AMI, ALB, Launch Template e Auto Scaling)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Transformar um único servidor web em uma arquitetura que se ajusta sozinha: criar uma **AMI** a partir do servidor, um **Application Load Balancer** em duas zonas, um **modelo de execução** e um **grupo do Auto Scaling** em sub-redes privadas, e provar que ele cria instâncias quando a carga sobe (alarmes do CloudWatch). O ambiente já traz a `Lab VPC` (sub-redes públicas e privadas em duas zonas), o grupo `Web Security Group` e a instância `Web Server 1`. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Transformar um único servidor web em uma arquitetura que se ajusta sozinha: cri
 | Política de rastreamento de destino | Mantém a CPU média perto de 50% |
 | Alarmes `AlarmHigh` e `AlarmLow` (CloudWatch) | Criados pelo Auto Scaling; disparam o aumento e a redução |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: criar a AMI**
 1. **EC2 > Instances**, selecionar `Web Server 1`, **Actions > Image and templates > Create image**.
@@ -61,7 +59,7 @@ Transformar um único servidor web em uma arquitetura que se ajusta sozinha: cri
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Criar o grupo de destino em outra aba** e esquecer de atualizar a lista no load balancer.
 - **Grupo de segurança `default` ainda no load balancer.** Trocar pelo `Web Security Group`.
@@ -71,11 +69,7 @@ Transformar um único servidor web em uma arquitetura que se ajusta sozinha: cri
 - **Alarme demora.** O `AlarmHigh` pode levar até 5 minutos; manter a aba Load Test aberta.
 - **Instâncias novas demoram a aparecer** na lista; atualizar.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Uma AMI padroniza servidores idênticos.
 - O load balancer distribui o tráfego e só envia para alvos saudáveis (alta disponibilidade entre zonas).

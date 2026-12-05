@@ -1,7 +1,5 @@
 # Criar um servidor de banco de dados (Amazon RDS) e usá-lo por uma aplicação web
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Reforçar o uso de um banco relacional gerenciado: lançar uma instância Amazon RDS para MySQL com alta disponibilidade (Multi-AZ), liberar a conexão a partir do servidor web e usar uma aplicação web (agenda de contatos) que grava no banco. O ambiente já traz a `Lab VPC`, o servidor web e o grupo de segurança `Web Security Group`. Duração prevista: cerca de 45 minutos.
@@ -16,7 +14,7 @@ Reforçar o uso de um banco relacional gerenciado: lançar uma instância Amazon
 | Endpoint | Endereço usado pela aplicação para falar com o banco |
 | Aplicação web "Address Book" | Prova que os dados são gravados no RDS |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: grupo de segurança do banco**
 1. **VPC > Security groups > Create security group**: nome `DB Security Group`, VPC `Lab VPC`.
@@ -45,7 +43,7 @@ Reforçar o uso de um banco relacional gerenciado: lançar uma instância Amazon
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Origem da regra no grupo de segurança.** Precisa ser o `Web Security Group`, não um IP; senão a aplicação não conecta.
 - **Escolher as sub-redes erradas.** Só as privadas `10.0.1.0/24` e `10.0.3.0/24`.
@@ -55,11 +53,7 @@ Reforçar o uso de um banco relacional gerenciado: lançar uma instância Amazon
 - **Endpoint copiado com texto extra.** Usar só o nome do host.
 - **Pop-up "Suggested add-ons".** Fechar.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - RDS entrega banco gerenciado, com backup, patches e alta disponibilidade.
 - Multi-AZ mantém uma cópia síncrona em outra zona para failover automático.

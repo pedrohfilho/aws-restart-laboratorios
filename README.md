@@ -25,40 +25,60 @@ Escolhi o AWS re/Start pela oportunidade, pelo desenvolvimento de conhecimento e
 
 Cada pasta é um módulo do programa, na ordem do curso, e dentro dela há uma nota por laboratório. O número no começo do nome do arquivo é o número do laboratório no curso.
 
-**Status das notas.** As notas marcadas como *feito* foram escritas depois de executar o laboratório. As marcadas como *rascunho* foram escritas antes, a partir das instruções, para eu chegar ao laboratório já sabendo o que esperar (passo a passo previsto, dificuldades prováveis); a seção "O que observei" delas fica vazia até eu executar e validar. Quando executo, o status vira *feito*. As notas descrevem os laboratórios com minhas palavras; os textos originais da AWS não são copiados.
-
-| Pasta | Módulo | Status |
+| Pasta | Módulo | Notas |
 |---|---|---|
-| [00-cloud-foundations](00-cloud-foundations/) | Fundamentos de nuvem: ambiente de sandbox e introdução ao EC2 | rascunho |
-| [01-linux](01-linux/) | Linux em uma instância EC2: terminal, arquivos, permissões, processos, serviços, pacotes, logs e scripts em Bash | feito |
-| [02-redes](02-redes/) | Redes: endereços IP, sub-redes, VPC, diagnóstico de rede | feito |
-| [03-seguranca](03-seguranca/) | Segurança: endurecimento de rede e de sistemas, criptografia, IAM, firewall e monitoramento | 276 feito; 277 a 281 rascunho |
-| [04- Programação Python](04-%20Programa%C3%A7%C3%A3o%20Python/) | Programação em Python e ferramentas de DevOps | feito |
+| [00-cloud-foundations](00-cloud-foundations/) | Fundamentos de nuvem: ambiente de sandbox e introdução ao EC2 | completas |
+| [01-linux](01-linux/) | Linux em uma instância EC2: terminal, arquivos, permissões, processos, serviços, pacotes, logs e scripts em Bash | completas |
+| [02-redes](02-redes/) | Redes: endereços IP, sub-redes, VPC, diagnóstico de rede | completas |
+| [03-seguranca](03-seguranca/) | Segurança: endurecimento de rede e de sistemas, criptografia, IAM, firewall e monitoramento | completas |
+| [04- Programação Python](04-%20Programa%C3%A7%C3%A3o%20Python/) | Programação em Python e ferramentas de DevOps | completas |
 | [05-devops](05-devops/) | Reservada | vazia |
-| [06-bases](06-bases/) | Bancos de dados: SQL (tabelas, dados, consultas, funções, agrupamento), Aurora, DynamoDB e RDS | rascunho |
-| [07-operacoes-do-sistema](07-operacoes-do-sistema/) | Operações: AWS CLI | rascunho |
-| [08-ferramentas-e-automacao](08-ferramentas-e-automacao/) | Ferramentas e automação: AWS Systems Manager | rascunho |
-| [09-servidores](09-servidores/) | Servidores: site estático no S3 e instâncias EC2 | rascunho |
-| [10-escala-e-resolucao-de-nomes](10-escala-e-resolucao-de-nomes/) | Escala e DNS: balanceador de carga, Auto Scaling e Route 53 | rascunho |
-| [11-sem-servidor-e-conteineres](11-sem-servidor-e-conteineres/) | Computação sem servidor: AWS Lambda | rascunho |
-| [12-servicos-de-banco-de-dados](12-servicos-de-banco-de-dados/) | Migração de banco para o Amazon RDS | rascunho |
-| [13-servicos-de-rede-aws](13-servicos-de-rede-aws/) | Rede na AWS: VPC, gateways e diagnóstico | rascunho |
-| [14-armazenamento](14-armazenamento/) | Armazenamento: EBS, snapshots e Amazon S3 | rascunho |
-| [15-monitoramento](15-monitoramento/) | Monitoramento: CloudWatch, CloudTrail e AWS Config | rascunho |
-| [16-gerenciando-consumo](16-gerenciando-consumo/) | Controle de recursos e custos: tags e otimização | rascunho |
-| [17-implantacao-automatica](17-implantacao-automatica/) | Implantação automática: AWS CloudFormation | rascunho |
-| [18-ia-feito-a-mao](18-ia-feito-a-mao/) | Inteligência artificial, separada: feita por mim à mão, sem rascunho antecipado | a fazer |
+| [06-bases](06-bases/) | Bancos de dados: SQL (tabelas, dados, consultas, funções, agrupamento), Aurora, DynamoDB e RDS | completas |
+| [07-operacoes-do-sistema](07-operacoes-do-sistema/) | Operações: AWS CLI | completas |
+| [08-ferramentas-e-automacao](08-ferramentas-e-automacao/) | Ferramentas e automação: AWS Systems Manager | completas |
+| [09-servidores](09-servidores/) | Servidores: site estático no S3 e instâncias EC2 | completas |
+| [10-escala-e-resolucao-de-nomes](10-escala-e-resolucao-de-nomes/) | Escala e DNS: balanceador de carga, Auto Scaling e Route 53 | completas |
+| [11-sem-servidor-e-conteineres](11-sem-servidor-e-conteineres/) | Computação sem servidor: AWS Lambda | completas |
+| [12-servicos-de-banco-de-dados](12-servicos-de-banco-de-dados/) | Migração de banco para o Amazon RDS | completas |
+| [13-servicos-de-rede-aws](13-servicos-de-rede-aws/) | Rede na AWS: VPC, gateways e diagnóstico | completas |
+| [14-armazenamento](14-armazenamento/) | Armazenamento: EBS, snapshots e Amazon S3 | completas |
+| [15-monitoramento](15-monitoramento/) | Monitoramento: CloudWatch, CloudTrail e AWS Config | completas |
+| [16-gerenciando-consumo](16-gerenciando-consumo/) | Controle de recursos e custos: tags e otimização | completas |
+| [17-implantacao-automatica](17-implantacao-automatica/) | Implantação automática: AWS CloudFormation | completas |
+| [18-ia-feito-a-mao](18-ia-feito-a-mao/) | Inteligência artificial, separada, feita à mão | a fazer |
 
 O módulo de arquitetura da AWS (Well-Architected Framework) tem só conteúdo e *knowledge check*, sem laboratório, por isso não tem pasta.
 
 ## O que cada laboratório ensina
 
-Resumo curto de cada laboratório com nota nas pastas novas. A numeração é a do curso. Laboratórios marcados com **(desafio)** não trazem passo a passo: eu monto a solução sozinho, e a entrega é feita por capturas de tela ou por revisão do instrutor.
+Resumo curto de cada laboratório com nota nas pastas novas. A numeração é a do curso. Laboratórios marcados com **(desafio)** não trazem passo a passo: a solução é montada a partir dos objetivos, e a entrega é feita por capturas de tela ou por revisão do instrutor.
 
 ### 00 - Fundamentos de nuvem
 
 - **1 - Ambiente de sandbox:** ambiente livre para explorar serviços da AWS, com limites de tipos de instância e de IAM. Conhecimento: conhecer os limites do laboratório e usar a `LabRole`.
 - **11 - Introdução ao Amazon EC2:** iniciar um servidor web com proteção contra encerramento, liberar HTTP no grupo de segurança, redimensionar e encerrar a instância. Conhecimento: ciclo de vida da instância e grupos de segurança.
+
+### 01 - Linux
+
+- **225 - Introdução ao Linux:** acesso por SSH e consulta às man pages. Conhecimento: encontrar a documentação no próprio sistema.
+- **227 - Linha de comando:** informações do sistema e histórico do Bash. Conhecimento: primeiros comandos de diagnóstico.
+- **229 - Usuários e grupos:** criação de usuários, grupos e uso do `sudo`. Conhecimento: permissão por função e registro em log.
+- **231 - Editar arquivos:** Vim e nano. Conhecimento: editar pelo terminal.
+- **233 - Sistema de arquivos:** criar, copiar, mover e apagar pastas e arquivos.
+- **235 - Arquivos:** backup com `tar` e registro do backup.
+- **237 - Permissões:** `chown` e `chmod` nos modos simbólico e numérico.
+- **239 - Processos:** `ps`, `top` e agendamento com `cron`.
+- **241 - Serviços:** `systemctl`, carga na CPU e acompanhamento no CloudWatch.
+- **243 - Software:** `yum`, histórico de pacotes e instalação da AWS CLI.
+- **245 - Logs:** log de autenticação e `lastlog`.
+- **247 - Comandos:** `tee`, `sort`, `cut`, `sed` e pipe.
+- **249 - Shell Bash:** alias e variável `PATH`.
+- **251 - Scripts:** script de backup com a data no nome.
+- **253 - Desafio de scripts (desafio):** criar arquivos numerados em lotes, continuando do maior número.
+
+### 02 - Redes
+
+- **266 - Solucionar problemas de rede:** descobrir o que bloqueia o acesso a um servidor Apache na VPC. Conhecimento: investigar serviço, grupo de segurança, ACL, rota e gateway.
 
 ### 03 - Segurança
 
@@ -79,7 +99,7 @@ Resumo curto de cada laboratório com nota nas pastas novas. A numeração é a 
 - **274 - Introdução ao Amazon Aurora:** criar um cluster Aurora e consultar a partir de uma instância EC2. Conhecimento: banco relacional gerenciado.
 - **275 - Introdução ao Amazon DynamoDB:** criar tabela, itens, `Query` e `Scan`. Conhecimento: NoSQL e chaves.
 - **160 - Servidor de banco de dados no RDS:** RDS MySQL Multi-AZ com aplicação web. Conhecimento: grupos de segurança entre servidor e banco.
-- **162 (desafio) - Servidor RDS:** criar o RDS sozinho, duas tabelas e `INNER JOIN`.
+- **162 (desafio) - Servidor RDS:** criar o RDS, duas tabelas e `INNER JOIN`.
 
 ### 07 e 08 - Operações, ferramentas e automação
 
@@ -138,19 +158,21 @@ Resumo curto de cada laboratório com nota nas pastas novas. A numeração é a 
 
 ### 18 - Inteligência artificial (feito à mão)
 
-- **316 - Amazon SageMaker:** treinar um modelo de aprendizado de máquina. Fica separado dos demais: eu mesmo executo e escrevo, sem rascunho antecipado.
+- **316 - Amazon SageMaker:** treinar um modelo de aprendizado de máquina. Fica separado dos demais.
 
 Novos módulos entram como novas pastas, com a mesma estrutura.
 
 ## Como cada nota é escrita
 
-Todas as notas seguem a mesma ordem:
+As notas de Linux e redes seguem esta ordem:
 
 1. **Objetivo e ambiente:** o que o laboratório pede e onde foi executado.
 2. **Comandos ou serviços:** uma tabela com o que usei e para que serve.
 3. **O que fiz:** o passo a passo, com os resultados.
 4. **O que observei:** o que o resultado mostrou e, quando o texto do laboratório e o comportamento real não batem, a diferença.
 5. **O que aprendi:** o resumo do que levo do laboratório.
+
+Nos demais módulos a ordem é: objetivo e ambiente, serviços e comandos, passo a passo, pontos de atenção e o que aprendi.
 
 ## Ferramenta de apoio
 

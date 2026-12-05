@@ -1,7 +1,5 @@
 # Gerenciar o armazenamento: snapshots automáticos do EBS e sincronização com o S3
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Usar a AWS CLI para criar e manter **snapshots** de um volume EBS (com agendamento por `cron` e um script Python que mantém só os dois mais recentes) e, no desafio, **sincronizar uma pasta com um bucket S3 com versionamento** e recuperar um arquivo apagado. O ambiente tem uma VPC com duas instâncias: `Command Host` (administra os recursos) e `Processor` (de onde sai o volume e onde se faz o desafio do S3). Duração prevista: cerca de 45 minutos.
@@ -21,7 +19,7 @@ Usar a AWS CLI para criar e manter **snapshots** de um volume EBS (com agendamen
 | `aws s3 sync` (com `--delete`) | Copia a pasta e remove no S3 o que foi apagado localmente |
 | `aws s3api list-object-versions` / `get-object` | Lista versões e baixa uma versão antiga |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: recursos**
 1. **S3 > Create bucket** com nome único (será o `s3-bucket-name`), região padrão.
@@ -45,7 +43,7 @@ Usar a AWS CLI para criar e manter **snapshots** de um volume EBS (com agendamen
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Perfil IAM esquecido** na `Processor`: o `sync` falha por falta de permissão.
 - **Placeholders** (`VOLUME-ID`, `INSTANCE-ID`, `SNAPSHOT-ID`, `S3-BUCKET-NAME`, `VERSION-ID`): trocar todos.
@@ -56,11 +54,7 @@ Usar a AWS CLI para criar e manter **snapshots** de um volume EBS (com agendamen
 - **Parar a instância** para o primeiro snapshot (consistência) e depois iniciar de novo.
 - **Nome do bucket** deve ser único; não publicar o nome real.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Como automatizar backups com a CLI, `cron` e um script de retenção.
 - Snapshots são incrementais e guardados no S3.

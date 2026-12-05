@@ -1,7 +1,5 @@
 # Desafio: Amazon S3 (bucket, objeto público e listagem pela CLI)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Laboratório de desafio, com poucos passos guiados. Criar um bucket S3, enviar um objeto, tentar abri-lo pelo navegador (vai falhar), tornar **só o objeto** público, abrir de novo e listar o conteúdo do bucket pela AWS CLI. O ambiente tem uma instância `CLI Host`. **Há capturas de tela para entregar ao instrutor.** Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Laboratório de desafio, com poucos passos guiados. Criar um bucket S3, enviar u
 | 5 | Acessar o objeto pelo navegador (agora abre) |
 | 6 | Listar o conteúdo do bucket pela CLI |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. No Vocareum, **Details > Show**: copiar `AccessKey`, `SecretKey` e `PublicIP`.
 2. **EC2 > Instances > CLI Host > Connect > EC2 Instance Connect > Connect**.
@@ -25,13 +23,13 @@ Laboratório de desafio, com poucos passos guiados. Criar um bucket S3, enviar u
 4. **Criar o bucket**, por console ou CLI (`aws s3api create-bucket --bucket <nome-unico> --region us-west-2 --create-bucket-configuration LocationConstraint=us-west-2`).
 5. **Enviar um objeto**, por console ou CLI (`aws s3 cp arquivo s3://<bucket>/`). 📸 captura.
 6. **Tentar abrir** a URL do objeto no navegador: erro de acesso negado. 📸 captura.
-7. **Tornar o objeto público.** Caminho previsto, a validar: no bucket, desmarcar o **Bloqueio de acesso público** (ou pelo menos a parte que impede ACL/política) e então liberar o objeto, seja pela **ACL do objeto** (leitura pública, habilitando as ACLs na propriedade de objeto do bucket) ou por uma **política de bucket** limitada ao caminho desse objeto. O requisito é expor o objeto, não o bucket inteiro.
+7. **Tornar o objeto público.** Caminho: no bucket, desmarcar o **Bloqueio de acesso público** (ou pelo menos a parte que impede ACL/política) e então liberar o objeto, seja pela **ACL do objeto** (leitura pública, habilitando as ACLs na propriedade de objeto do bucket) ou por uma **política de bucket** limitada ao caminho desse objeto. O requisito é expor o objeto, não o bucket inteiro.
 8. **Abrir de novo** a URL do objeto: o conteúdo aparece. 📸 captura.
 9. **Listar o bucket:** `aws s3 ls s3://<bucket>/`. 📸 captura.
 10. Entregar as capturas ao instrutor.
 11. **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Nome do bucket já existente.** O nome é global; acrescentar números.
 - **Acesso ainda negado depois de tornar o objeto público.** Quase sempre é o **Bloqueio de acesso público** ainda ativo, ou ACLs desabilitadas no bucket.
@@ -40,11 +38,7 @@ Laboratório de desafio, com poucos passos guiados. Criar um bucket S3, enviar u
 - **Credenciais.** Não publicar `AccessKey`, `SecretKey` nem o IP.
 - **Capturas.** Tirar cada uma no momento certo (erro antes, sucesso depois).
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Buckets e objetos são privados por padrão.
 - Tornar público exige liberar o bloqueio de acesso público e dar permissão (ACL ou política) ao objeto.

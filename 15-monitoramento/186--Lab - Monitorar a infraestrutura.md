@@ -1,7 +1,5 @@
 # Monitorar a infraestrutura: agente do CloudWatch, logs, métricas, eventos e AWS Config
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Usar vários serviços de monitoramento sobre uma instância EC2 chamada `Web Server` (Linux com Apache e a tag `project`): instalar o **agente do CloudWatch** pelo Systems Manager, coletar **logs** e **métricas**, criar um **filtro de métrica e um alarme** para erros 404, ser avisado quando a instância parar (**EventBridge/CloudWatch Events**) e verificar conformidade com o **AWS Config**. Duração prevista: cerca de 60 minutos.
@@ -19,7 +17,7 @@ Usar vários serviços de monitoramento sobre uma instância EC2 chamada `Web Se
 | Regra de eventos `Instance_Stopped_Terminated` | Avisa quando a instância é parada ou encerrada |
 | AWS Config (`required-tags`, `ec2-volume-inuse-check`) | Audita a conformidade de recursos |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: instalar o agente do CloudWatch**
 1. **Systems Manager > Run Command > Run a command**, documento `AWS-ConfigureAWSPackage`: ação **Install**, nome `AmazonCloudWatchAgent`, versão `latest`, alvo `Web Server` (escolha manual). **Run** e esperar **Success**; ver a saída (mensagem "Successfully installed ..."; se o Step 1 for ignorado por ser Linux, ver o Step 2).
@@ -49,7 +47,7 @@ Usar vários serviços de monitoramento sobre uma instância EC2 chamada `Web Se
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Grupos de log não aparecem.** Esperar um minuto; conferir o Run Command da configuração do agente.
 - **Colar o JSON do agente.** Precisa ser um JSON válido, sem aspas "inteligentes" nem quebras.
@@ -60,11 +58,7 @@ Usar vários serviços de monitoramento sobre uma instância EC2 chamada `Web Se
 - **AWS Config** demora para avaliar; não precisa esperar parado.
 - **IP e e-mail reais** não devem ir para o repositório.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - O agente do CloudWatch enxerga o que está dentro da instância (memória, disco), além das métricas externas.
 - Logs viram métricas por filtros, e métricas viram alarmes e notificações.

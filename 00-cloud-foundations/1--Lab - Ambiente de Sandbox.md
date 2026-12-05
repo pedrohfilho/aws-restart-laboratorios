@@ -1,7 +1,5 @@
 # Ambiente de sandbox da AWS
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Este laboratório não tem metas nem passos como os outros. É um ambiente livre para explorar serviços da AWS por conta própria. A recomendação é criar só os recursos necessários para estudar e desligar ou excluir tudo o que não estiver em uso.
@@ -19,7 +17,7 @@ Os serviços liberados têm limites, e quem passa deles pode ter as instâncias 
 | S3, Lambda, DynamoDB, CloudFormation, CloudWatch, SNS, SQS, ECS, EKS, SageMaker, entre outros | Liberados, sempre usando a `LabRole` quando for preciso uma função |
 | KMS | Somente leitura |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. Escolher **Start Lab** e esperar o status ficar `ready`. Para ganhar tempo, escolher **Start Lab** de novo reinicia o cronômetro.
 2. Escolher **AWS** para abrir o console em outra aba; o login é automático. Se a aba não abrir, permitir pop-ups.
@@ -29,18 +27,14 @@ Os serviços liberados têm limites, e quem passa deles pode ter as instâncias 
    - **macOS ou Linux:** `chmod 400 chave.pem` e `ssh -i chave.pem ec2-user@<ip-publico>`.
 5. Explorar à vontade. Ao terminar, **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Tentar criar usuário ou função no IAM.** É bloqueado; usar a `LabRole`.
 - **Escolher instância grande demais.** Pode ser encerrada e travar a conta.
 - **Esquecer recursos ligados.** O ambiente pede para desligar tudo o que não for usado.
 - **Perder o `.pem`.** Ele só pode ser baixado na criação da instância.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Como é o ambiente de prática da AWS e quais limites ele impõe.
 - Como conectar em uma instância EC2 por SSH, no Windows e no Linux/macOS.

@@ -1,32 +1,39 @@
-Laboratórios do AWS re/Start: Linux
+# Introdução ao Linux (acesso por SSH e man pages)
 
-Neste repositório eu documento os laboratórios do curso AWS re/Start que envolvem Linux. O objetivo é demonstrar na prática o meu conhecimento básico em linha de comando, mostrando o que eu fiz, como fiz e o que aprendi em cada etapa, e não apenas listar o curso no currículo.
+## Objetivo e ambiente
 
-Por que eu criei este repositório
+Acessar uma instância Amazon Linux (`Command Host`, em uma sub-rede pública) por SSH e aprender a consultar a documentação do próprio sistema com o comando `man`. Duração prevista: cerca de 30 minutos.
 
-Aprender tecnologia exige prática, e prática precisa de registro. Ao documentar cada laboratório, eu fixo o que estudei e deixo disponível, para qualquer pessoa conferir, o caminho que percorri, inclusive os erros e as correções. Também uso este espaço para acompanhar a minha evolução em Linux e em computação em nuvem.
+## Comandos usados
 
-O que cada laboratório traz
-Objetivo do laboratório e ambiente utilizado.
-Comandos executados, com a explicação de para que servem.
-O que observei durante a execução.
-Dificuldades que encontrei e como resolvi.
-O que aprendi, nas minhas palavras.
-Como o repositório está organizado
+| Comando | Para que serve |
+|---|---|
+| `ssh -i labsuser.pem ec2-user@<ip-publico>` | Conecta na instância pelo terminal (Mac/Linux) |
+| `chmod 400 labsuser.pem` | Deixa a chave somente leitura, exigência do SSH |
+| `man man` | Abre o manual do próprio comando `man` |
+| `q` | Sai do manual |
 
-Cada laboratório tem um arquivo próprio, numerado na ordem em que eu o realizei. Assim, a leitura segue a minha sequência de estudo.
+## Passo a passo
 
-Temas que eu trabalho aqui
-Linux na linha de comando.
-Acesso remoto por SSH com par de chaves.
-Instâncias Amazon EC2 com Amazon Linux.
-Consulta à documentação técnica pelas man pages.
-Sobre mim
+**Tarefa 1: conectar**
+1. **Start Lab** e esperar o status `ready`.
+2. Em **Details > Show**, baixar a chave (`.ppk` para o PuTTY no Windows, `.pem` para Mac/Linux) e anotar o IP público.
+3. Windows: abrir o PuTTY, informar o IP, carregar o `.ppk` e entrar como `ec2-user`.
 
-Sou estudante do curso Técnico em Desenvolvimento de Sistemas no SENAI CIMATEC. Gosto de atuar em várias frentes da tecnologia, como sistemas, suporte, nuvem e infraestrutura, sempre buscando soluções práticas e fáceis de entender.
+**Tarefa 2: explorar as man pages**
+1. `man man`.
+2. Percorrer com as setas e identificar os cabeçalhos: `NAME`, `SYNOPSIS`, `DESCRIPTION`, `OPTIONS`, `EXAMPLES`, `FILES`, `SEE ALSO`.
+3. Reparar nos números das seções descritos em `DESCRIPTION`.
+4. `q` para sair.
 
-Portfólio: https://my-names-is.netlify.app/
-LinkedIn: https://www.linkedin.com/in/pedro-henrique-211b70346/
-Observação
+## Pontos de atenção
 
-Os laboratórios pertencem ao curso AWS re/Start. As instruções originais são da Amazon Web Services e não estão reproduzidas aqui; as anotações são minhas.
+- A chave de acesso é do laboratório e não vai para o repositório.
+- Dentro do `man`, `/palavra` busca um texto e `n` vai para a próxima ocorrência.
+- Com par de chaves não há senha.
+
+## O que aprendi
+
+- O Linux traz a própria documentação; `man comando` é o primeiro lugar para tirar dúvida.
+- `SYNOPSIS` mostra a forma de uso e `OPTIONS` explica cada opção.
+- O acesso remoto a um servidor é feito por SSH com par de chaves.

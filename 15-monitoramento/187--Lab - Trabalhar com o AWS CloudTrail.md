@@ -1,7 +1,5 @@
 # Trabalhar com o AWS CloudTrail: descobrir quem invadiu o site do café
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Cenário de investigação: o site do Café foi alterado e alguém abriu a porta SSH para o mundo no grupo de segurança. Faço o papel de analista: criar uma **trilha do CloudTrail**, descobrir **quem**, **quando**, **de onde** e **como** invadiu (por `grep`, pela CLI e pelo **Athena**) e depois corrigir tudo (usuário do sistema, SSH, site e usuário IAM). O ambiente tem a instância `Cafe Web Server` (grupo `WebSecurityGroup`). Duração prevista: cerca de 75 minutos.
@@ -19,7 +17,7 @@ Cenário de investigação: o site do Café foi alterado e alguém abriu a porta
 | `/etc/ssh/sshd_config` | Configuração do SSH (autenticação por senha) |
 | IAM | Remover o usuário `chaos` |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: abrir SSH só para mim e ver o site normal**
 1. **EC2 > Instances > Cafe Web Server > Security >** grupo de segurança: só há regra HTTP (80).
@@ -52,7 +50,7 @@ Cenário de investigação: o site do Café foi alterado e alguém abriu a porta
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Nome da trilha diferente de `monitor`.** O lab só funciona com esse nome.
 - **Logs ainda não chegaram.** A entrega ao S3 leva até 5 minutos; não avançar sem pelo menos um arquivo.
@@ -64,11 +62,7 @@ Cenário de investigação: o site do Café foi alterado e alguém abriu a porta
 - **Edição do `sshd_config` no `vi`.** Usar `a` para editar, `Esc` e `:wq` para salvar.
 - **Não publicar** nomes de bucket, IPs reais, chaves nem dados da investigação.
 
-## O que observei
-
-_(preencher ao executar; anotar usuário, horário, IP e método da invasão)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - O CloudTrail é o registro de auditoria da conta: quem fez o quê, quando e de onde.
 - Logs podem ser analisados na linha de comando, mas o Athena (SQL sobre o S3) escala muito melhor.

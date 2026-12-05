@@ -1,7 +1,5 @@
 # Desafio: servidor web em uma instância EC2 com VPC própria
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Laboratório de desafio, só com objetivos de alto nível. Criar do zero a rede (VPC, sub-rede, internet gateway, rota), lançar uma instância Amazon Linux com servidor web Apache, conectar por EC2 Instance Connect e publicar uma página HTML com o meu nome. O ambiente cria uma conta nova, sem recursos prontos. **A entrega é feita com duas capturas de tela.** Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Laboratório de desafio, só com objetivos de alto nível. Criar do zero a rede 
 | Entrega 1 | Captura do **log do sistema** da instância mostrando a instalação do `httpd` |
 | Entrega 2 | Captura do navegador mostrando `projects.html` |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. **VPC:** criar uma VPC (por exemplo `10.0.0.0/16`) e uma **sub-rede pública** dentro dela; habilitar a atribuição automática de IPv4 público na sub-rede.
 2. **Saída para a internet:** criar um **internet gateway**, anexar à VPC; na **tabela de rotas** da sub-rede, adicionar `0.0.0.0/0` apontando para o gateway.
@@ -30,7 +28,7 @@ Laboratório de desafio, só com objetivos de alto nível. Criar do zero a rede 
 8. **Captura 2:** abrir `http://<IPv4-publico>/projects.html` no navegador e capturar a página.
 9. **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Sem rota para a internet.** Esquecer o internet gateway ou a rota `0.0.0.0/0` deixa a instância inalcançável. É a dica principal do laboratório.
 - **Grupo de segurança sem SSH ou HTTP.** O Instance Connect e o navegador falham.
@@ -40,11 +38,7 @@ Laboratório de desafio, só com objetivos de alto nível. Criar do zero a rede 
 - **Endereço no navegador.** Usar `http://` (não `https://`) e o caminho `/projects.html`.
 - **EC2 Instance Connect só funciona com SSH liberado** para os endereços do serviço.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Como uma instância pública depende de rede completa: VPC, sub-rede, gateway, rota e grupo de segurança.
 - User data automatiza a instalação do servidor.

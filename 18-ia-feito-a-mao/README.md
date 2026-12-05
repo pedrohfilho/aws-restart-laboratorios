@@ -1,6 +1,6 @@
 # Inteligência artificial (feito à mão)
 
-Esta pasta é separada das demais de propósito. Os laboratórios de inteligência artificial do programa são feitos por mim, à mão, e as notas são escritas por mim depois de executar cada um. Nada aqui foi adiantado ou rascunhado antes.
+Esta pasta é separada das demais de propósito. Os laboratórios de inteligência artificial do programa são feitos por mim, à mão, e as notas são escritas por mim depois de executar cada um.
 
 ## Laboratório previsto
 

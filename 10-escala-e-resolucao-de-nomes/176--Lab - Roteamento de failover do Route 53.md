@@ -1,7 +1,5 @@
 # Roteamento de failover com o Amazon Route 53
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Configurar o Route 53 para que, se o site da zona de disponibilidade principal parar, o tráfego passe automaticamente para o site da zona secundária. O ambiente traz duas instâncias EC2 com o site Café (`CafeInstance1` na sub-rede pública 1, zona `a`, e `CafeInstance2` na sub-rede pública 2, zona `b`) e uma zona hospedada com um domínio exclusivo para mim. Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Configurar o Route 53 para que, se o site da zona de disponibilidade principal p
 | Política de roteamento **Failover** (primário e secundário) | Usa o primário enquanto saudável e o secundário se falhar |
 | TTL baixo (15 s) | Faz a troca de endereço propagar rápido |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conferir os sites**
 1. No Vocareum, **Details > Show** e copiar `CafeInstance1IPAddress`, `PrimaryWebSiteURL`, `SecondaryWebsiteURL` e `CafeInstance2IPAddress`.
@@ -47,7 +45,7 @@ Configurar o Route 53 para que, se o site da zona de disponibilidade principal p
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Mensagens de erro de IAM no Route 53.** O laboratório pede para ignorar.
 - **Caminho da verificação.** Deve ser `cafe`; senão o check pode falhar logo de início.
@@ -57,11 +55,7 @@ Configurar o Route 53 para que, se o site da zona de disponibilidade principal p
 - **Cache de DNS.** A troca pode demorar alguns minutos; TTL de 15 segundos ajuda; atualizar a página.
 - **Domínio da conta.** O nome tem dígitos exclusivos; copiar do console, não digitar.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Failover de DNS aumenta a disponibilidade: se o principal cai, o tráfego vai para o secundário sem intervenção.
 - A verificação de integridade decide qual registro responde.

@@ -1,7 +1,5 @@
 # Proteção de dados com criptografia (AWS KMS e AWS Encryption CLI)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Criar uma chave de criptografia no AWS KMS, instalar a AWS Encryption CLI em uma instância EC2 chamada `File Server` e usar a chave para criptografar e descriptografar arquivos de texto. O acesso à instância é feito pelo Session Manager (sem SSH). Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Criar uma chave de criptografia no AWS KMS, instalar a AWS Encryption CLI em uma
 | `aws-encryption-cli --encrypt` / `--decrypt` | Cifra e decifra arquivos usando a chave do KMS |
 | Contexto de criptografia (`purpose=test`) | Metadado que precisa ser o mesmo na decifragem |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: criar a chave no KMS**
 1. No console, abrir **Key Management Service** e **Create a key**.
@@ -42,7 +40,7 @@ Criar uma chave de criptografia no AWS KMS, instalar a AWS Encryption CLI em uma
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **`command not found: aws-encryption-cli`.** Rodar de novo o `export PATH`, que vale só para a sessão atual.
 - **Erro de formato `key=value`.** A variável `keyArn` está vazia (sessão nova); defini-la de novo e conferir com `echo $keyArn`.
@@ -51,11 +49,7 @@ Criar uma chave de criptografia no AWS KMS, instalar a AWS Encryption CLI em uma
 - **Saída diferente de zero em `echo $?`.** Ler a mensagem do comando anterior antes de repetir.
 - **Contexto de criptografia diferente na decifragem.** Precisa ser igual ao usado ao cifrar (`purpose=test`).
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Criptografia simétrica usa a mesma chave para cifrar e decifrar; a assimétrica usa um par de chaves pública e privada.
 - O KMS guarda a chave e controla quem pode administrá-la e usá-la.

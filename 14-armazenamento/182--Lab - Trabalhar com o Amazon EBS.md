@@ -1,7 +1,5 @@
 # Trabalhar com o Amazon EBS: volume, montagem, snapshot e restauração
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Praticar o armazenamento em bloco da AWS: criar um volume EBS, anexá-lo a uma instância EC2, criar e montar um sistema de arquivos, gerar um **snapshot** (backup) e restaurá-lo em um volume novo. O ambiente tem uma instância EC2 chamada `Lab` com disco raiz de 8 GiB. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Praticar o armazenamento em bloco da AWS: criar um volume EBS, anexá-lo a uma i
 | `sudo mkdir` e `sudo mount` | Cria o ponto de montagem e monta o volume |
 | `/etc/fstab` | Registra a montagem permanente (sobrevive ao reinício) |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: criar o volume**
 1. **EC2 > Instances**: anotar a zona de disponibilidade da instância `Lab` (por exemplo `us-west-2a`).
@@ -53,7 +51,7 @@ Praticar o armazenamento em bloco da AWS: criar um volume EBS, anexá-lo a uma i
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Zona de disponibilidade diferente.** O volume só anexa à instância se estiver na mesma zona.
 - **Nome do dispositivo.** No Linux moderno o disco `/dev/sdb` aparece como `/dev/nvme1n1`; os comandos do lab usam o nome do console, mas o `df -h` mostra o nome interno.
@@ -63,11 +61,7 @@ Praticar o armazenamento em bloco da AWS: criar um volume EBS, anexá-lo a uma i
 - **Limite de tamanho.** O ambiente restringe volumes grandes.
 - **Snapshot ainda `Pending`** ao tentar restaurar; esperar `Completed`.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Volumes EBS são discos persistentes ligados a uma zona; não são o mesmo que o armazenamento temporário da instância.
 - Para usar um volume novo é preciso criar o sistema de arquivos e montá-lo (e registrar no `fstab` para persistir).

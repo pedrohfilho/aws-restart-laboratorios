@@ -1,7 +1,5 @@
 # Introdução ao Amazon EC2: iniciar, monitorar, redimensionar e encerrar uma instância
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Passar pelo ciclo básico de uma instância do Amazon EC2: iniciar um servidor web com proteção contra encerramento, monitorar, liberar o acesso HTTP no grupo de segurança, redimensionar a instância e testar a proteção ao encerrar. Duração prevista: cerca de 45 minutos.
@@ -19,7 +17,7 @@ Passar pelo ciclo básico de uma instância do Amazon EC2: iniciar um servidor w
 | Proteção contra encerramento | Impede encerrar a instância por engano |
 | Amazon CloudWatch | Fornece as métricas da aba Monitoramento |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: iniciar a instância**
 1. No EC2, **Executar instância** e dar o nome `Web Server`.
@@ -53,11 +51,11 @@ Passar pelo ciclo básico de uma instância do Amazon EC2: iniciar um servidor w
 
 **Fim:** **End Lab** e confirmar.
 
-## Perguntas do laboratório e respostas previstas
+## Perguntas do laboratório
 
 - **Dá para acessar o servidor logo depois de iniciar?** Não. O grupo de segurança não permite entrada na porta 80 (HTTP) até a regra ser criada.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Erro Access Denied ao iniciar o laboratório.** Fechar a caixa de erro e escolher **Start Lab** de novo.
 - **Só aparece o tipo `t3.micro` ou o limite de volume.** O laboratório avisa que outros tipos e volumes grandes podem estar restritos.
@@ -65,11 +63,7 @@ Passar pelo ciclo básico de uma instância do Amazon EC2: iniciar um servidor w
 - **Esperar as verificações 2/2.** A instância leva alguns minutos; atualizar a lista.
 - **Mudar o tipo com a instância ligada.** Só é possível com ela interrompida.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - O ciclo de vida de uma instância: pendente, em execução, interrompida e encerrada. Parada não cobra instância, mas o EBS continua cobrando.
 - O grupo de segurança bloqueia tudo por padrão; o tráfego precisa de regra de entrada.

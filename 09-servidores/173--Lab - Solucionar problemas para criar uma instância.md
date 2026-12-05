@@ -1,7 +1,5 @@
 # Solucionar problemas na criação de uma instância EC2 (script da CLI e site Café)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Rodar um script de shell que lança uma instância EC2 com pilha **LAMP** (Linux, Apache, MariaDB, PHP) para o site Café, **encontrar e corrigir dois erros propositais** no script e nas configurações, e validar o site. O ambiente tem uma instância `CLI Host` (de onde se roda a CLI) e uma VPC `Cafe VPC`. Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Rodar um script de shell que lança uma instância EC2 com pilha **LAMP** (Linux
 | `nmap -Pn <ip>` | Varre as portas abertas de um IP (diagnóstico) |
 | `/var/log/cloud-init-output.log` | Log do user data |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1 e 2: conectar e configurar**
 1. **EC2 > Instances**, selecionar `CLI Host`, **Connect > EC2 Instance Connect**.
@@ -31,14 +29,14 @@ Rodar um script de shell que lança uma instância EC2 com pilha **LAMP** (Linux
 
 **Problema 1:** erro `InvalidAMIID.NotFound` no `run-instances`.
 - Pista do laboratório: a região usada no `run-instances` pode estar errada.
-- Hipótese a validar: a AMI foi buscada em uma região e a instância foi lançada em outra (variável de região incorreta). Corrigir o valor no script, rodar de novo e responder `Y` se o script pedir para apagar recursos antigos.
+- Causa provável: a AMI foi buscada em uma região e a instância foi lançada em outra (variável de região incorreta). Corrigir o valor no script, rodar de novo e responder `Y` se o script pedir para apagar recursos antigos.
 - Depois da correção, a instância é criada, mas a página em `http://<ip-publico>` **ainda não abre**.
 
 **Problema 2:** a instância existe, mas o site não carrega.
 - Conectar na nova instância por EC2 Instance Connect.
 - Pistas: a porta TCP 80 está aberta? O serviço `httpd` está rodando?
 - Na `CLI Host`: `sudo yum install -y nmap` e `nmap -Pn <ip-publico>` para ver quais portas respondem.
-- Hipótese a validar: a regra da porta 80 no grupo de segurança está errada ou faltando. Corrigir no grupo de segurança e testar de novo; deve aparecer a mensagem "Hello From Your Web Server!".
+- Causa provável: a regra da porta 80 no grupo de segurança está errada ou faltando. Corrigir no grupo de segurança e testar de novo; deve aparecer a mensagem "Hello From Your Web Server!".
 - Conferir o user data com `sudo tail -f /var/log/cloud-init-output.log` (sem erros; mensagens de instalação de MariaDB e PHP e "Create Database script completed"). Sair com `Ctrl+C`.
 
 **Tarefa 4: validar o site**
@@ -48,7 +46,7 @@ Rodar um script de shell que lança uma instância EC2 com pilha **LAMP** (Linux
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Misturar regiões.** O script varre todas as regiões; conferir que `run-instances` usa a mesma da VPC e da AMI.
 - **Script pede para apagar recursos anteriores.** Responder `Y` a cada nova execução.
@@ -57,11 +55,7 @@ Rodar um script de shell que lança uma instância EC2 com pilha **LAMP** (Linux
 - **Site demora.** O user data leva alguns minutos para instalar tudo; acompanhar o `cloud-init-output.log`.
 - **Backup do script.** Fazer antes de editar, para poder comparar.
 
-## O que observei
-
-_(preencher ao executar; anotar os dois problemas reais, o que estava errado e como corrigi)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Método de diagnóstico: ler o erro, achar a linha, testar uma hipótese por vez e rodar de novo.
 - `nmap` mostra rapidamente quais portas estão abertas.

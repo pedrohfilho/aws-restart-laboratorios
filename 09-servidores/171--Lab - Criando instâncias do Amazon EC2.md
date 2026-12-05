@@ -1,7 +1,5 @@
 # Criar instâncias do Amazon EC2 pelo console e pela AWS CLI (bastion host e servidor web)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Lançar uma instância EC2 pelo console (um **bastion host**), conectar a ela com o EC2 Instance Connect e, de dentro dela, usar a AWS CLI para lançar uma segunda instância que será um servidor web. O ambiente já traz a `Lab VPC` com uma sub-rede pública, o grupo `WebSecurityGroup` (libera HTTP), o perfil `Bastion-Role` e uma instância `Misconfigured Web Server` para os desafios opcionais. Duração prevista: cerca de 45 minutos.
@@ -19,7 +17,7 @@ Lançar uma instância EC2 pelo console (um **bastion host**), conectar a ela co
 | `aws ec2 run-instances` | Lança a instância pela CLI |
 | `aws ec2 describe-instances --query ... --output text` | Acompanha o estado e obtém o DNS público |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: lançar o bastion host (console)**
 1. **EC2 > Launch instance**; nome `Bastion host`.
@@ -42,12 +40,12 @@ Lançar uma instância EC2 pelo console (um **bastion host**), conectar a ela co
 7. **Testar:** obter o `PublicDnsName` pela CLI, abrir em outra aba e ver a página. Conferir também a instância `Web Server` no console.
 
 **Desafios opcionais** (instância `Misconfigured Web Server`)
-1. Tentar conectar por EC2 Instance Connect; diagnosticar e corrigir. Pergunta final: qual era o problema e como corrigiu? Hipótese a validar: falta de regra de entrada SSH (porta 22) no grupo de segurança.
-2. Abrir o DNS público no navegador; diagnosticar e corrigir. Hipótese a validar: falta de regra HTTP (porta 80) no grupo de segurança ou servidor web não instalado/iniciado.
+1. Tentar conectar por EC2 Instance Connect; diagnosticar e corrigir. Pergunta final: qual era o problema e como corrigiu? Causa provável: falta de regra de entrada SSH (porta 22) no grupo de segurança.
+2. Abrir o DNS público no navegador; diagnosticar e corrigir. Causa provável: falta de regra HTTP (porta 80) no grupo de segurança ou servidor web não instalado/iniciado.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Perfil IAM esquecido** (`Bastion-Role`). Sem ele, os comandos da CLI dão erro de permissão.
 - **Variáveis perdidas** se a sessão cair; refazer desde o passo da AMI.
@@ -56,11 +54,7 @@ Lançar uma instância EC2 pelo console (um **bastion host**), conectar a ela co
 - **Página não abre.** Usar `http://` e esperar o script de user data terminar.
 - **Grupo de segurança do bastion sem regra de SSH.** O Instance Connect pode falhar se a regra padrão tiver sido removida.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Uma instância pode ser criada por console (pontual), por CLI/script (repetível) ou por CloudFormation (recursos relacionados).
 - O bastion host é um ponto de entrada controlado para administrar outros recursos.

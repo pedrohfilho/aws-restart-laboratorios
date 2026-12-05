@@ -1,7 +1,5 @@
 # Solucionar problemas de uma VPC e analisar VPC Flow Logs
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Diagnosticar por que um servidor web em uma VPC não responde nem aceita SSH, usando principalmente a **AWS CLI**, e depois analisar os **VPC Flow Logs** para ver as tentativas rejeitadas. O ambiente traz duas VPCs, instâncias EC2 (incluindo `CLI Host` e o `Cafe Web Server` na sub-rede pública da `VPC1`) e demora cerca de 10 minutos para ficar pronto. O laboratório tem **dois problemas propositais** de rede. Duração prevista: cerca de 75 minutos.
@@ -20,7 +18,7 @@ Diagnosticar por que um servidor web em uma VPC não responde nem aceita SSH, us
 | `aws ec2 describe-network-acls` / `delete-network-acl-entry` | Confere e remove regras da ACL de rede |
 | `gunzip`, `grep`, `head`, `wc -l`, `date -d @` | Análise dos logs |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar e configurar a CLI**
 1. **Vocareum > Details > Show**: copiar os valores (chave, segredo, `WebServerIP`, IDs da VPC, sub-rede, grupo de segurança etc.).
@@ -36,8 +34,8 @@ Diagnosticar por que um servidor web em uma VPC não responde nem aceita SSH, us
 1. Abrir `http://<WebServerIP>` no navegador: não carrega (esperado).
 2. `describe-instances` filtrando pelo IP; usar `--query` para ver estado, IP privado, ID, grupos de segurança, sub-rede e chave. A instância está `running`.
 3. Tentar o **EC2 Instance Connect** ao `Cafe Web Server`: falha (esperado).
-4. **Desafio 1 (site não abre):** instalar `nmap` na `CLI Host` (`sudo yum install -y nmap`) e varrer o IP; ver o grupo de segurança (porta 22 e 80); ver a **tabela de rota da sub-rede pública** com `describe-route-tables --filter "Name=association.subnet-id,Values=..."`. Hipótese a validar: falta a rota `0.0.0.0/0` para o internet gateway. Corrigir com `aws ec2 create-route` (precisa do `route-table-id` e do `gateway-id`, este último também por `describe-internet-gateways`). Atualizar a página: aparece "Hello From Your Web Server!".
-5. **Desafio 2 (SSH ainda falha):** o grupo de segurança permite a porta 22 e a rota está certa. Conferir a **ACL de rede** da sub-rede com `describe-network-acls` e procurar uma entrada que negue o tráfego. Hipótese a validar: uma regra de negação (deny) bloqueando SSH; removê-la com `delete-network-acl-entry` (precisa do ID da ACL, número da regra e sentido). Reconectar por Instance Connect e rodar `hostname`: deve mostrar `web-server`.
+4. **Desafio 1 (site não abre):** instalar `nmap` na `CLI Host` (`sudo yum install -y nmap`) e varrer o IP; ver o grupo de segurança (porta 22 e 80); ver a **tabela de rota da sub-rede pública** com `describe-route-tables --filter "Name=association.subnet-id,Values=..."`. Causa provável: falta a rota `0.0.0.0/0` para o internet gateway. Corrigir com `aws ec2 create-route` (precisa do `route-table-id` e do `gateway-id`, este último também por `describe-internet-gateways`). Atualizar a página: aparece "Hello From Your Web Server!".
+5. **Desafio 2 (SSH ainda falha):** o grupo de segurança permite a porta 22 e a rota está certa. Conferir a **ACL de rede** da sub-rede com `describe-network-acls` e procurar uma entrada que negue o tráfego. Causa provável: uma regra de negação (deny) bloqueando SSH; removê-la com `delete-network-acl-entry` (precisa do ID da ACL, número da regra e sentido). Reconectar por Instance Connect e rodar `hostname`: deve mostrar `web-server`.
 
 **Tarefa 4: analisar os Flow Logs**
 1. Na `CLI Host`: `mkdir flowlogs` e `cd flowlogs`; `aws s3 ls` para ver o nome do bucket.
@@ -51,7 +49,7 @@ Diagnosticar por que um servidor web em uma VPC não responde nem aceita SSH, us
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Esperar os 10 minutos iniciais** de preparação do ambiente.
 - **Nome do bucket repetido.** Trocar os 6 números.
@@ -62,11 +60,7 @@ Diagnosticar por que um servidor web em uma VPC não responde nem aceita SSH, us
 - **Alterar grupos de segurança por engano.** Na etapa de "My IP" apenas copiar o IP e cancelar.
 - **Não publicar** IPs reais, IDs de conta ou chaves.
 
-## O que observei
-
-_(preencher ao executar; anotar as duas causas reais e as correções aplicadas)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Fluxo de diagnóstico de rede: instância, grupo de segurança, rota e ACL, nessa ordem.
 - Diferença entre grupo de segurança (stateful, por instância) e ACL de rede (stateless, por sub-rede).

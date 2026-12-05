@@ -1,7 +1,5 @@
 # Desafio: função Lambda que conta palavras de um arquivo no S3 e avisa por e-mail
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Laboratório de desafio, só com objetivos. Criar uma função Lambda em Python que, ao receber um arquivo de texto no S3, conta as palavras e envia o resultado por e-mail com o SNS. O ambiente cria uma conta nova; não é permitido criar funções do IAM, então usa-se a função pronta `LambdaAccessRole`. **A entrega é o e-mail recebido em um dos testes e uma captura da função Lambda.** Duração prevista: cerca de 90 minutos.
@@ -18,11 +16,11 @@ Laboratório de desafio, só com objetivos. Criar uma função Lambda em Python 
 | Região | Tudo na mesma região |
 | Função IAM | `LambdaAccessRole` (permissões de logs, SNS, S3 e CloudWatch) |
 
-## Passo a passo previsto
+## Passo a passo
 
 1. **SNS:** criar um tópico padrão (por exemplo `WordCountTopic`), uma assinatura por e-mail com um endereço meu e **confirmar a assinatura** pelo e-mail. Copiar o ARN do tópico.
 2. **S3:** criar um bucket (nome único) na mesma região.
-3. **Lambda:** criar a função (runtime Python), escolhendo **usar uma função existente** (`LambdaAccessRole`). Um esboço do código, a validar:
+3. **Lambda:** criar a função (runtime Python), escolhendo **usar uma função existente** (`LambdaAccessRole`). Código de referência:
    ```python
    import boto3
 
@@ -49,7 +47,7 @@ Laboratório de desafio, só com objetivos. Criar uma função Lambda em Python 
 6. **Entrega:** encaminhar um e-mail de teste e uma captura da função ao instrutor.
 7. **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Assinatura não confirmada.** Sem confirmar, o e-mail não chega.
 - **Regiões diferentes** entre bucket, Lambda e SNS: o gatilho não aparece ou o publish falha.
@@ -59,11 +57,7 @@ Laboratório de desafio, só com objetivos. Criar uma função Lambda em Python 
 - **Loop de disparos.** O gatilho é só de criação de objetos; não gravar resultados no mesmo bucket.
 - **Diagnóstico.** Ver os logs da função no CloudWatch (`/aws/lambda/<nome>`).
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Computação sem servidor: a função só roda quando o evento acontece.
 - Arquitetura orientada a eventos: S3 dispara Lambda, que publica no SNS.

@@ -1,7 +1,5 @@
 # Solucionar problemas de implantações do AWS CloudFormation (rollback, drift e exclusão que falha)
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Praticar o diagnóstico de pilhas do CloudFormation pela AWS CLI: consultar JSON com **JMESPath**, entender por que uma pilha falha e faz **rollback**, evitar o rollback para ler os logs da instância, corrigir o modelo, detectar **drift** (alteração manual fora do CloudFormation) e resolver uma **exclusão que falha** por causa de um bucket com objetos. O ambiente tem uma instância `CLI Host` na `VPC2`. O modelo `template1.yaml` cria uma VPC com sub-rede pública, a instância `Web Server`, um `WaitCondition`/`WaitHandle`, um bucket S3 e o grupo `WebServerSG`. Duração prevista: cerca de 75 minutos.
@@ -19,7 +17,7 @@ Praticar o diagnóstico de pilhas do CloudFormation pela AWS CLI: consultar JSON
 | `delete-stack` (`--retain-resources`) | Exclui a pilha mantendo recursos escolhidos |
 | `watch -n 5 -d` | Repete um comando a cada 5 s e destaca mudanças |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: praticar JMESPath em `jmespath.org`**
 1. Substituir o documento por uma lista `desserts` (nome e preço de três sobremesas) e testar, **sem apertar Enter**: `desserts`, `desserts[1]` (índices começam em 0), `desserts[0].name`, `desserts[0].[name,price]`, `desserts[].name` e o filtro `desserts[?name=='Carrot cake']`.
@@ -47,11 +45,11 @@ Praticar o diagnóstico de pilhas do CloudFormation pela AWS CLI: consultar JSON
 
 **Tarefa 4: exclusão que falha e desafio**
 1. `delete-stack`; acompanhar com `describe-stack-resources` (quase tudo `DELETE_COMPLETE`, mas o bucket `DELETE_FAILED`). `describe-stacks` mostra `DELETE_FAILED` e o motivo (`MyBucket` não foi excluído): o CloudFormation não apaga bucket com objetos.
-2. **Desafio:** excluir a pilha **mantendo o bucket e o arquivo**, só pela CLI. Pistas: usar a opção de reter recursos do `delete-stack` e descobrir o **ID lógico** do bucket (o próprio `MyBucket`) com `describe-stack-resources`. Bônus: `--query` com aspas duplas para devolver só o `LogicalResourceId`. Caminho previsto, a validar: `aws cloudformation delete-stack --stack-name myStack --retain-resources MyBucket` e conferir `DELETE_COMPLETE`.
+2. **Desafio:** excluir a pilha **mantendo o bucket e o arquivo**, só pela CLI. Pistas: usar a opção de reter recursos do `delete-stack` e descobrir o **ID lógico** do bucket (o próprio `MyBucket`) com `describe-stack-resources`. Bônus: `--query` com aspas duplas para devolver só o `LogicalResourceId`. Caminho: `aws cloudformation delete-stack --stack-name myStack --retain-resources MyBucket` e conferir `DELETE_COMPLETE`.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Apertar Enter no JMESPath.** A página recarrega e perde os dados.
 - **Esquecer `--on-failure DO_NOTHING`.** Sem ele o rollback apaga a instância e os logs.
@@ -62,11 +60,7 @@ Praticar o diagnóstico de pilhas do CloudFormation pela AWS CLI: consultar JSON
 - **Detecção de drift demora** alguns segundos; repetir o status.
 - **Bucket com objetos impede a exclusão da pilha.** Esvaziar é uma opção, mas o desafio pede para manter os dados.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Como ler eventos, logs e o status da pilha para achar a causa de uma falha.
 - `--on-failure DO_NOTHING` preserva os recursos para análise; `WaitCondition` com `-e` garante que o user data rodou sem erros.

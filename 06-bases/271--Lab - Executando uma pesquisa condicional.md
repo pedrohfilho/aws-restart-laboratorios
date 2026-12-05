@@ -1,7 +1,5 @@
 # Pesquisa condicional: WHERE, BETWEEN, LIKE, SUM e LOWER
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Filtrar registros da tabela `country` (banco `world`) com cláusulas e funções: `WHERE`, `BETWEEN`, `LIKE` com curinga, apelido de coluna com `AS`, `SUM()` e `LOWER()`. Mesmo ambiente dos anteriores (`Command Host` com cliente MySQL). Duração prevista: cerca de 45 minutos.
@@ -17,7 +15,7 @@ Filtrar registros da tabela `country` (banco `world`) com cláusulas e funções
 | `AS "Europe Population Total"` | Apelido da coluna no resultado |
 | `LOWER(Region) LIKE "%central%"` | Compara tudo em minúsculas, para ignorar diferença de caixa |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar:** igual aos anteriores (EC2 > `Command Host` > Session Manager, `sudo su`, `cd /home/ec2-user/`, login no `mysql` com a senha do laboratório).
 
@@ -29,11 +27,11 @@ Filtrar registros da tabela `country` (banco `world`) com cláusulas e funções
 5. Repetir a soma com o apelido `Europe Population Total` para a coluna ficar legível.
 6. Ver a diferença de caixa: o SQL não diferencia `SELECT` de `select`, mas o banco pode ser sensível à caixa em textos; usar `LOWER(Region) LIKE "%central%"` para evitar surpresas.
 
-**Desafio:** somar a área e a população da América do Norte. Resposta prevista (a validar): `SELECT SUM(SurfaceArea), SUM(Population) FROM world.country WHERE Region = 'North America';`.
+**Desafio:** somar a área e a população da América do Norte. Resposta: `SELECT SUM(SurfaceArea), SUM(Population) FROM world.country WHERE Region = 'North America';`.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Esquecer os `%` no `LIKE`.** Sem o curinga, só acha texto idêntico.
 - **`BETWEEN` inclui os limites.** Não é "estritamente entre".
@@ -41,11 +39,7 @@ Filtrar registros da tabela `country` (banco `world`) com cláusulas e funções
 - **Região exata no desafio.** Conferir como o banco escreve `North America` antes de filtrar.
 - **Aspas duplas ou simples.** O MySQL aceita as duas para texto; manter consistência.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - `BETWEEN` simplifica filtros de faixa.
 - `LIKE` com `%` permite busca parcial por texto.

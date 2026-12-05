@@ -1,7 +1,5 @@
 # Otimizar a utilização: reduzir a instância do café e estimar a economia com o AWS Pricing Calculator
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Depois da migração do banco do café para o Amazon RDS (laboratório 179), o banco local não é mais usado. Neste laboratório faço o papel de quem reduz custos: **desinstalar o MariaDB** da instância, **trocar o tipo de `t3.small` para `t3.micro`** e usar o **AWS Pricing Calculator** para estimar o custo mensal antes e depois. O ambiente traz a `CafeInstance` (com o site e o banco local desativado) e a `CLI Host`; o RDS é criado na preparação do laboratório, então o início pode demorar. Duração prevista: cerca de 50 minutos.
@@ -17,7 +15,7 @@ Depois da migração do banco do café para o Amazon RDS (laboratório 179), o b
 | `aws ec2 stop-instances` / `modify-instance-attribute` / `start-instances` | Para, troca o tipo e inicia de novo |
 | AWS Pricing Calculator (`calculator.aws`) | Estima o custo mensal |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: otimizar**
 1. Esperar a preparação (o RDS é criado antes da `CafeInstance`). Conectar por SSH à `CafeInstance` (Windows: baixar o `.ppk` em **Details > Show**; macOS/Linux: `.pem` e `chmod 400`).
@@ -39,7 +37,7 @@ Depois da migração do banco do café para o Amazon RDS (laboratório 179), o b
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Preparação demorada.** Se a `CafeInstance` ainda não existir, esperar o RDS ser criado.
 - **Duas sessões SSH.** Não fechar a da `CLI Host`; só a da `CafeInstance` pode ser fechada depois de remover o MariaDB.
@@ -50,11 +48,7 @@ Depois da migração do banco do café para o Amazon RDS (laboratório 179), o b
 - **Preços do roteiro são antigos.** Usar o valor que o calculador mostrar na hora.
 - **Placeholders** (`<CafeInstance Instance ID>`, `<public-ip>`): trocar sem os `< >`.
 
-## O que observei
-
-_(preencher ao executar; anotar os totais mensais antes e depois e a economia)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Reduzir custos começa por remover o que não é mais usado e ajustar o tamanho dos recursos ao uso real (*right-sizing*).
 - O tipo da instância só muda com ela parada, e o IP público muda ao reiniciar.

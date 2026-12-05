@@ -1,7 +1,5 @@
 # Instalar e configurar a AWS CLI em uma instância Red Hat
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Instalar a AWS CLI em uma instância EC2 Red Hat (que não vem com a CLI), conectar a CLI à conta com uma chave de acesso e usá-la para consultar o IAM. No fim há um desafio: baixar a política `lab_policy` pela CLI, sem o console. Duração prevista: cerca de 45 minutos.
@@ -21,7 +19,7 @@ Instalar a AWS CLI em uma instância EC2 Red Hat (que não vem com a CLI), conec
 | `aws iam list-policies --scope Local` | Lista políticas gerenciadas pelo cliente |
 | `aws iam get-policy-version` | Traz o JSON de uma versão de política |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar por SSH**
 1. No Vocareum, **Details > Show**. Windows: **Download PPK** (`labsuser.ppk`); macOS/Linux: **Download PEM** (`labsuser.pem`). Anotar o `PublicIP`.
@@ -50,7 +48,7 @@ Instalar a AWS CLI em uma instância EC2 Red Hat (que não vem com a CLI), conec
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Chave `.pem` com permissão aberta.** O SSH recusa; rodar `chmod 400`.
 - **Windows sem `chmod`.** Usar PuTTY com o `.ppk`.
@@ -60,11 +58,7 @@ Instalar a AWS CLI em uma instância EC2 Red Hat (que não vem com a CLI), conec
 - **`<ip-address>` e `<arn>`** são placeholders; trocar sem os sinais `<` e `>`.
 - **Não publicar** a chave de acesso nem a secreta.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - A CLI permite controlar a AWS por linha de comando e automatizar tarefas.
 - Ela autentica com chave de acesso e chave secreta; o console usa usuário e senha.

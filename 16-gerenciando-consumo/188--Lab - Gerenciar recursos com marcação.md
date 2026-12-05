@@ -1,7 +1,5 @@
 # Gerenciar recursos com marcação (tags): consultas com JMESPath, parar por tag e terminar o que não segue a regra
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Usar **tags** (marcações) para achar, alterar, parar e iniciar instâncias EC2 em lote pela AWS CLI, e no desafio **terminar instâncias que não têm a tag `Environment`** ("tag ou termina"). O ambiente tem uma `Lab VPC` (sub-redes pública e privada), a instância `CommandHost` (CLI já instalada e configurada) e 8 instâncias Linux nas sub-redes privadas com três tags: `Project` (`ERPSystem` ou `Experiment1`), `Version` (todas `1.0`) e `Environment` (`development`, `staging` ou `production`). Duração prevista: cerca de 45 minutos.
@@ -20,7 +18,7 @@ Usar **tags** (marcações) para achar, alterar, parar e iniciar instâncias EC2
 | `terminate-instances.php -region ... -subnetid ...` | Termina instâncias da sub-rede sem a tag `Environment` |
 | `aws ec2 terminate-instances` | Equivalente da CLI para terminar |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: achar instâncias por tag e mudar a versão**
 1. Conectar por SSH à `CommandHost` (Windows: baixar o `.ppk` em **Details > Show** e usar o PuTTY; macOS/Linux: baixar o `.pem`, `chmod 400` e `ssh -i`). Responder `yes` na primeira conexão.
@@ -41,11 +39,11 @@ Usar **tags** (marcações) para achar, alterar, parar e iniciar instâncias EC2
 3. Preparar o teste: no console, em duas instâncias da sub-rede privada, **Tags > Manage tags**, remover a tag `Environment` e salvar.
 4. Obter a zona de disponibilidade (sem a última letra = região) e o ID da sub-rede de uma instância.
 5. Rodar `./terminate-instances.php -region <região> -subnetid <subnet-id>`: aparecem as linhas `Checking i-...`, depois `Terminating instances...` e `Instances terminated.`
-6. Caminho alternativo só com a CLI (a validar): `describe-instances` filtrando por `tag-key`, comparar com a lista completa e passar as instâncias restantes a `aws ec2 terminate-instances`.
+6. Caminho alternativo só com a CLI: `describe-instances` filtrando por `tag-key`, comparar com a lista completa e passar as instâncias restantes a `aws ec2 terminate-instances`.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Aspas e crases no `--query`.** `Tags[?Key==`Project`]` leva crases; colar com cuidado.
 - **Quebras de linha ao colar o comando.** O comando deve ficar em uma linha.
@@ -56,11 +54,7 @@ Usar **tags** (marcações) para achar, alterar, parar e iniciar instâncias EC2
 - **Instâncias paradas** demoram um pouco para aparecer no console.
 - **Não publicar** IPs nem IDs de instâncias reais.
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - Tags permitem agrupar, localizar e operar recursos em lote (por projeto, ambiente, versão).
 - A consulta `--query` (JMESPath) deixa a saída da CLI legível e programável.

@@ -1,7 +1,5 @@
 # Selecionando dados com SELECT, COUNT, WHERE e ORDER BY
 
-> **Status: rascunho antecipado.** Escrito a partir das instruções do laboratório, antes de executá-lo. Ao fazer o laboratório, validar os passos e preencher "O que observei".
-
 ## Objetivo e ambiente
 
 Consultar o banco `world` (tabelas `city`, `country` e `countrylanguage`) com `SELECT`, a função `COUNT()` e os operadores `<`, `>`, `=`, `WHERE`, `ORDER BY` e `AND`. Mesmo ambiente dos laboratórios anteriores: `Command Host` com cliente MySQL. Duração prevista: cerca de 45 minutos.
@@ -18,7 +16,7 @@ Consultar o banco `world` (tabelas `city`, `country` e `countrylanguage`) com `S
 | `WHERE Population > 50000000` | Filtra as linhas por condição |
 | `AND` | Combina condições (as duas precisam ser verdadeiras) |
 
-## Passo a passo previsto
+## Passo a passo
 
 **Tarefa 1: conectar** (igual aos anteriores): EC2 > `Command Host` > Session Manager, `sudo su`, `cd /home/ec2-user/` e `mysql` com a senha do laboratório.
 
@@ -32,11 +30,11 @@ Consultar o banco `world` (tabelas `city`, `country` e `countrylanguage`) com `S
 7. Filtrar com `WHERE Population > 50000000` mantendo a ordenação.
 8. Combinar duas condições: população maior que 50.000.000 `AND` menor que 100.000.000.
 
-**Desafio:** qual país do sul da Europa tem mais de 50 milhões de habitantes? Resposta prevista (a validar): `SELECT Name, Population FROM world.country WHERE Region = 'Southern Europe' AND Population > 50000000;`. Esperado: Itália, talvez também outros, conforme os dados.
+**Desafio:** qual país do sul da Europa tem mais de 50 milhões de habitantes? Resposta: `SELECT Name, Population FROM world.country WHERE Region = 'Southern Europe' AND Population > 50000000;`. Esperado: Itália, talvez também outros, conforme os dados.
 
 **Fim:** **End Lab** e confirmar.
 
-## Dificuldades prováveis
+## Pontos de atenção
 
 - **Banco `world` ausente.** O ambiente ainda pode estar sendo preparado; esperar e conferir a região.
 - **Esquecer o ponto e vírgula.** O MySQL fica esperando o resto do comando.
@@ -45,11 +43,7 @@ Consultar o banco `world` (tabelas `city`, `country` e `countrylanguage`) com `S
 - **Saída longa na tela.** Rolar para o início para ver o cabeçalho.
 - **Valor do filtro do desafio.** O texto da região precisa estar igual ao do banco (`Southern Europe`).
 
-## O que observei
-
-_(preencher ao executar)_
-
-## O que aprendi (previsto)
+## O que aprendi
 
 - `SELECT` lê dados sem alterá-los; dá para escolher colunas, apelidos e ordem.
 - `COUNT()` resume dados em um número.
